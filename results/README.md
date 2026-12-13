@@ -62,6 +62,7 @@ agreeing exactly on the point estimate — see `docs/KNOWN_DISCREPANCIES.md`.
 | `table_practical_selection{,_per_target}.csv` | selective prediction and the risk–coverage curve |
 | `table_difficulty_signals_v2.csv` | ranking quality of each difficulty signal |
 | `table_dispersion_stratified_gap.csv` | the cliff gap stratified by dispersion quartile |
+| `table_local_averaging.csv` | per target: error against deviation from the local mean |
 
 ## `descriptive/`
 
@@ -75,7 +76,10 @@ agreeing exactly on the point estimate — see `docs/KNOWN_DISCREPANCIES.md`.
 | `dev_degree_null.csv` | the ratio predicted from the measured consensus-graph degree distribution |
 | `selection_robustness_summary.csv` | the theory under ten noise-assumption sets |
 | `external_noise_chembl.csv` | label noise measured from ChEMBL replicate pairs, 17 of 30 targets |
-| `table_selection_null.csv` | the pure-noise null |
+| `table_selection_null.csv` | the smooth null with no true cliffs, summarised |
+| `cliff_selection_matched.csv` | the same null, per target, with its cliff-fraction match |
+| `selection_inflation_theory.csv` | analytic and simulated inflation against label noise |
+| `representation_floors_summary.csv` | the attainable floor per representation |
 
 ## `external/`
 

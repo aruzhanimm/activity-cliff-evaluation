@@ -310,7 +310,12 @@ error on both subsets relative to its own fingerprint baseline.
 Signed residual **+0.0322**. The agreement is a sufficiency argument, with the limitations stated
 above and in `docs/CONTRIBUTIONS.md` section 4.
 
-![Predicted against observed per-target ratio](figures/fig_selection_theory.png)
+*A predictor that is perfect for the local mean still fails the cliff metric.* The
+mechanism in isolation: analytic and Monte-Carlo error inflation on the cliff subset as a
+function of label noise, for 1, 5 and 20 similar neighbours. No benchmark data enters this
+figure.
+
+![Error inflation on the cliff subset against label noise](figures/fig_selection_theory.png)
 
 ### 3. At matched size, most label-free axes separate error better than the cliff subset
 

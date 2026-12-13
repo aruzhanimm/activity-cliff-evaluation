@@ -1,47 +1,66 @@
 # Figures
 
 Each figure is listed with the table it is built from and the partition that table reports, so a
-figure can never be read as saying more than its source does. Figures from earlier hypotheses
-that the study later refuted are not published here.
+figure cannot be read as saying more than its source does. The caption given here is the
+figure's own title, taken from the code that draws it. Figures belonging to hypotheses the study
+later refuted are not published.
 
 PDF is vector with embedded Type-42 fonts and is sized for a two-column layout; PNG is 600 dpi.
-Where only a PNG exists the figure was produced earlier in the study, before the figure code was
-standardised.
+Where only a PNG exists, the figure was produced earlier in the study, before the figure code was
+standardised, and is 300 dpi.
 
 ## Built for publication
 
-| figure | source | partition | content |
-|---|---|---|---|
-| `fig_signal_comparison.{pdf,png}` | `results/frozen_test/ndse_signal_comparison.csv` | frozen test | sixteen label-free difficulty axes and one oracle against the benchmark's cliff subset at matched size, cluster intervals, Holm significance marked |
-| `fig_sizing_sensitivity.{pdf,png}` | `results/frozen_test/ndse_sizing_sensitivity.csv` | frozen test | the same contrast under all seven sizing rules, coloured by whether the rule depends on the evaluated labels |
-| `fig_predictor_robustness.{pdf,png}` | `results/frozen_test/ndse_predictor_robustness.csv` | frozen test | the same contrast computed separately for each of eleven predictors |
+Produced by `activity_cliff.figures.paper_figures` from the audit tables.
 
-## Carried over from the study
+| figure | partition | content |
+|---|---|---|
+| `fig_signal_comparison.{pdf,png}` | frozen test | *Sixteen label-free difficulty axes against the benchmark's cliff subset, at matched group size.* Forest plot, both protocols side by side in a shared row order, cluster intervals; a filled marker means Holm *p* < 0.05, an open marker not significant, and the oracle that reads the evaluated label is drawn separately. Source: `results/frozen_test/ndse_signal_comparison.csv` |
+| `fig_sizing_sensitivity.{pdf,png}` | frozen test | the same contrast under all seven sizing rules, coloured by whether the rule depends on the evaluated labels. Source: `results/frozen_test/ndse_sizing_sensitivity.csv` |
+| `fig_predictor_robustness.{pdf,png}` | frozen test | the same contrast computed separately for each of eleven predictors. Source: `results/frozen_test/ndse_predictor_robustness.csv` |
 
-| figure | source | partition | content |
-|---|---|---|---|
-| `fig_ndse_matched.png` | `results/frozen_test/table_ndse_per_cell.csv` | frozen test | per target, the cliff ratio against the label-free ratio, matched and leakage-free arms |
-| `fig_representations_frozen.png` | `results/frozen_test/table_frozen_paired.csv` | frozen test | paired cliff-RMSE differences by representation |
-| `fig_frontier_official.png`, `fig_frontier_scaffold.png` | `results/frozen_test/table_frontier_curve_*.csv` | frozen test | the deviation-amplification curve, cliff and non-cliff error moving in opposite directions, with `λ*` marked |
-| `fig_selection_theory.png` | `results/descriptive/dev_degree_null.csv` | calibration + whole dataset | the ratio predicted by the closed form against the observed ratio, per target |
-| `fig_selection_null.png` | `results/descriptive/table_selection_null.csv` | whole dataset | the pure-noise null |
-| `fig_representation_floors.png` | `results/descriptive/table_representation_floors.csv` | whole dataset | attainable RMSE floors from representation collisions against observed error |
-| `fig_collision_taxonomy.png` | `results/descriptive/table_collision_taxonomy.csv` | whole dataset | hashing, binarisation and genuine representation limits separated |
-| `fig_similarity_mismatch.png` | `results/descriptive/table_similarity_attribution.csv` | whole dataset | which of the three similarity channels flags each cliff pair |
-| `fig_conformal_coverage.png`, `fig_interval_quality.png` | `results/development/table_conformal_coverage.csv`, `table_interval_quality.csv` | calibration | coverage and Winkler interval score by scale function |
-| `fig_risk_coverage.png`, `fig_selective_prediction.png` | `results/development/table_practical_selection*.csv` | validation | the risk–coverage curve and the cliff share of the discarded set |
-| `fig_difficulty_signals.png` | `results/development/table_difficulty_signals_v2.csv` | validation | ranking quality of each difficulty signal |
-| `fig_local_averaging.png` | `results/development/table_fingerprint_methods_validation.csv` | validation | the local-averaging baseline against the tuned models |
+## Frozen test partition
+
+Produced by `activity_cliff.figures.frozen_figures`.
+
+| figure | content |
+|---|---|
+| `fig_ndse_matched.png` | per target, the cliff ratio against the label-free ratio, one panel per protocol. Source: `results/frozen_test/table_ndse_per_cell.csv` |
+| `fig_representations_frozen.png` | paired cliff-RMSE differences by representation, test partition. Source: `results/frozen_test/table_frozen_paired.csv` |
+| `fig_frontier_official.png`, `fig_frontier_scaffold.png` | *Cliff and non-cliff error move in opposite directions.* The deviation-amplification curve with `λ*` marked. Source: `results/frozen_test/table_frontier_curve_{protocol}.csv` |
+
+## Whole dataset, descriptive
+
+Produced by `activity_cliff.analysis.analyze_results`.
+
+| figure | content |
+|---|---|
+| `fig_selection_theory.png` | *A perfect predictor of a smooth mean still fails the cliff metric.* Analytic and Monte-Carlo error inflation on the cliff subset against label noise, for 1, 5 and 20 similar neighbours. This is the mechanism in isolation, computed from the closed form and simulation — **not** a fit to benchmark data. Source: `results/descriptive/selection_inflation_theory.csv` |
+| `fig_selection_null.png` | *Part of the gap survives without any discontinuity.* Per target, the real cliff/non-cliff ratio against the ratio obtained on a smooth null surface with no true cliffs. Source: `results/descriptive/cliff_selection_matched.csv`, summarised in `results/descriptive/table_selection_null.csv` |
+| `fig_representation_floors.png` | *Collisions bound the error only for low-resolution representations.* Attainable error floor by representation. Source: `results/descriptive/representation_floors_summary.csv` |
+| `fig_collision_taxonomy.png` | *Cause of fingerprint collisions (ECFP r = 2, 2048 bits).* Hashing, binarisation and genuine representation limits separated. Source: `results/descriptive/collision_taxonomy.csv` |
+| `fig_similarity_mismatch.png` | *Cliff pairs are not fingerprint-similar.* Which of the three similarity channels flags each cliff pair. Source: `results/descriptive/cliff_selection_meta.csv` |
+
+## Development partitions
+
+| figure | content |
+|---|---|
+| `fig_local_averaging.png` | two panels: *Error tracks deviation from the neighbourhood* (per-molecule absolute error against the gap between the true label and the local mean of its training neighbours) and *The cliff rule selects deviating molecules* (mean absolute deviation, cliff against non-cliff). Source: `results/development/table_local_averaging.csv` |
+| `fig_difficulty_signals.png` | *Difficulty signals computable without the molecule's own label.* Ranking quality of each signal. Source: `results/development/table_difficulty_signals_v2.csv` |
+| `fig_conformal_coverage.png` | *Conditional coverage on cliff compounds by interval scale.* Calibration partition. Source: `results/development/table_conformal_coverage.csv` |
+| `fig_interval_quality.png` | *Interval score rewards narrow intervals that still cover.* Calibration partition. Source: `results/development/table_interval_quality.csv` |
+| `fig_risk_coverage.png` | *Risk–coverage: value of flagging before measuring.* Source: `results/development/table_practical_selection.csv` |
+| `fig_selective_prediction.png` | *Selective prediction from label-free signals.* Source: `results/development/table_practical_selection_per_target.csv` |
 
 ## Reading the frozen-test figures
 
-The frozen test partition was evaluated once, after the protocol was written. The three
+The frozen test partition was evaluated once, after the protocols were written. The three
 publication figures are **post-hoc robustness checks** of an already-reported direction: the
 signal set, the orientations and the fixed fractions were fixed in the script before it ran, and
-every outcome is plotted, including the one that goes against the project's own statistic
-(random-forest ensemble variance separates error nominally better than neighbourhood
-dispersion). They are not pre-registered endpoints, and
-`docs/CONTRIBUTIONS.md` section 4 item 9 states this where the numbers appear.
+every outcome is plotted — including the one that goes against the project's own statistic,
+since random-forest ensemble variance separates error nominally better than neighbourhood
+dispersion. They are not pre-registered endpoints, and `docs/CONTRIBUTIONS.md` section 4 item 9
+states this where the numbers appear.
 
 Regenerate everything with:
 
