@@ -1,0 +1,13 @@
+representation,n_collision_groups,n_molecules_colliding,macro_rmse_floor_test,macro_rmse_floor_test_cliff,n_colliding_test,n_colliding_test_cliff,seconds,family,radius,bits,counts,folded,label
+ecfp_count_r3_b2048,18,36,0.00060191703596,0.0,2,0,7.47,ECFP,3.0,2048.0,True,True,ecfp count r3 b2048
+atompair_count_b2048,15,30,0.0016907584868819,0.0,2,0,20.43,AtomPair,,2048.0,True,True,atompair count b2048
+rdkit_descriptors,0,0,0.0,0.0,0,0,480.38,Descriptors,,,,False,rdkit descriptors
+graph_canonical_smiles,0,0,0.0,0.0,0,0,7.08,Graph,,,,False,graph canonical smiles
+ecfp_binary_r3_b2048,80,164,0.0015007098289908,0.0005215024184407,14,6,6.38,ECFP,3.0,2048.0,False,True,ecfp binary r3 b2048
+ecfp_count_r2_b2048,79,158,0.0043839204381631,0.0017243452386962,12,2,5.859999999999999,ECFP,2.0,2048.0,True,True,ecfp count r2 b2048
+ecfp_binary_r2_b1024,312,693,0.0080418460827993,0.0046444749847837,45,16,4.6,ECFP,2.0,1024.0,False,True,ecfp binary r2 b1024
+ecfp_binary_r2_b2048,308,680,0.0080418460827993,0.0046444749847837,45,16,4.58,ECFP,2.0,2048.0,False,True,ecfp binary r2 b2048
+ecfp_binary_r2_b8192,304,672,0.0073794021458274,0.0046444749847837,41,16,6.01,ECFP,2.0,8192.0,False,True,ecfp binary r2 b8192
+ecfp_binary_r1_b2048,2409,5413,0.0440862996183703,0.0448278317470245,320,116,3.19,ECFP,1.0,2048.0,False,True,ecfp binary r1 b2048
+fcfp_binary_r2_b2048,2611,5893,0.0493150469756644,0.0553786696682387,315,139,17.65,FCFP,2.0,2048.0,False,True,fcfp binary r2 b2048
+maccs_166,5446,13866,0.1119634423991806,0.1191013484258512,942,342,82.57,MACCS,,166.0,False,False,maccs 166

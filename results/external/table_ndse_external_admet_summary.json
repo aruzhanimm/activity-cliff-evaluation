@@ -1,0 +1,38 @@
+{
+  "matched": {
+    "mean": 0.32556824263868167,
+    "ci_low": 0.14036398921965276,
+    "ci_high": 0.4386506725485456,
+    "same_direction": 4,
+    "n_datasets": 4
+  },
+  "prospective": {
+    "mean": 0.35828318782252844,
+    "ci_low": 0.13505293358217585,
+    "ci_high": 0.5255412003874205,
+    "same_direction": 4,
+    "n_datasets": 4
+  },
+  "fixed25": {
+    "mean": 0.05103325704599582,
+    "ci_low": -0.04148471618504235,
+    "ci_high": 0.1324459872205802,
+    "same_direction": 3,
+    "n_datasets": 4
+  },
+  "monotone_datasets": 0,
+  "datasets": [
+    "Caco2",
+    "FreeSolv",
+    "HemoTox",
+    "Sol"
+  ],
+  "note": "A bootstrap over this many datasets resolves only a large effect; six of the ten declared sets were degenerate under the tenfold-gap rule and are absent.",
+  "reproduces_published_table": true,
+  "datasets_checked": [
+    "Caco2",
+    "FreeSolv",
+    "HemoTox",
+    "Sol"
+  ]
+}

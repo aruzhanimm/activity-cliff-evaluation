@@ -1,0 +1,3 @@
+source,method,baseline,published_rmse,published_cliff,baseline_rmse,baseline_cliff,delta_cliff,delta_overall,classification
+ACANet paper,ACANet,SVM-ECFP,0.646,0.711,0.671,0.742,-0.031000000000000028,-0.025000000000000022,dominates baseline
+GraphCliff paper,GraphCliff,SVM-ECFP,0.665,0.757,0.671,0.751,0.006000000000000005,-0.006000000000000005,trades along a frontier

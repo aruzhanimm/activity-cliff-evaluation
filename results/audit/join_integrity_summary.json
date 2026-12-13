@@ -1,0 +1,13 @@
+{
+  "n_rows_match": 180,
+  "split_column_match": 180,
+  "canonical_elementwise_match": 180,
+  "predictions_match_split": 180,
+  "difficulty_match_split": 180,
+  "difficulty_unique": 180,
+  "baselines_match_split": 180,
+  "cells": 180,
+  "total_positional_mismatches": 0,
+  "cells_with_raw_string_differences": 162,
+  "molecules_whose_raw_string_differs_from_canonical": 1804
+}

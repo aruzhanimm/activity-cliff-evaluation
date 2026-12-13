@@ -1,0 +1,11 @@
+{
+  "cells": 180,
+  "mean_agreement_with_published_rule": 0.9999143265136219,
+  "mean_frac_published_nontest": 0.3584536101179223,
+  "mean_frac_restricted": 0.32880738345075683,
+  "mean_delta": -0.02964622666716558,
+  "max_abs_delta": 0.07692307692307693,
+  "mean_share_of_nontest_labels_carried_only_by_a_test_partner": 0.029712090677877667,
+  "max_share_of_nontest_labels_carried_only_by_a_test_partner": 0.07692307692307693,
+  "total_nontest_labels_carried_only_by_a_test_partner": 7137
+}

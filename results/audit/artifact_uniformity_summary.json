@@ -1,0 +1,18 @@
+{
+  "cells_expected": 540,
+  "cells_found": 540,
+  "distinct_environments": 1,
+  "environment": [
+    {
+      "rdkit": "2026.09.3",
+      "sklearn": "1.9.0",
+      "python": "3.13.14"
+    }
+  ],
+  "data_hash_matches": 540,
+  "production_cells": 540,
+  "shape_ok": 540,
+  "reused_pilot_cells": 0,
+  "cross_family_size_disagreements": 0,
+  "problems": []
+}
