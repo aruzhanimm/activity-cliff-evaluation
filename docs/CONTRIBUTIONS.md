@@ -8,6 +8,9 @@ Citation keys refer to `references.bib`. Partition names follow `docs/reports/PR
 **fit** (70% of the official training partition), **validation** (15%), **calibration** (15%),
 **test** (the official held-out partition). The frozen test evaluation is 540 cells —
 3 families × 30 targets × 2 protocols × 3 seeds — run once, after the protocol was written.
+Descriptive statistics of the test partition had been inspected before two earlier design
+decisions, which §4 item 10 records; "run once" refers to the evaluation itself, not to the
+project's whole contact with the partition.
 
 ---
 
@@ -16,33 +19,53 @@ Citation keys refer to `references.bib`. Partition names follow `docs/reports/PR
 Claims for which a deliberate search of the primary literature found no prior art. Each is
 stated at the strength the evidence supports, not above it.
 
-### O1. The cliff/non-cliff error ratio is largely insensitive to which model is scored
+### O1. The cliff/non-cliff error ratio compresses predictor differences and orders predictors unstably
 
-*Frozen test partition, 22 predictors, 360 method–protocol readouts, 30 targets, 3 seeds, both
-protocols.* `results/frozen_test/table_frozen_ratios.csv`
+*Frozen test partition, 22 predictor configurations, 30 targets, 3 seeds, both protocols.*
+`results/frozen_test/table_frozen_ratios.csv`,
+`results/frozen_test/table_ratio_predictor_spread.csv`,
+`results/frozen_test/table_ratio_paired_predictors.csv`
 
-Across 22 predictors whose cliff RMSE differs by far more, the ratio stays inside a band of
-**1.1297 (Local-KRR) to 1.2973 (1-nearest-neighbour)** on the official protocol and **1.0770 to
-1.1985** on the scaffold protocol. It is statistically indistinguishable between a tuned
-Tanimoto-kernel SVR and a crude similarity-weighted average of 16 training labels (paired
-per-target difference **−0.0037, cluster interval [−0.0444, +0.0237]**). The same band is
-reached by three implementations this project did not produce: GraphCliff from released
-checkpoints (1.2620) and retrained (1.2493) [kim2026graphcliff], and ACANet's released
-per-target results (1.2478) [cui2026acanet].
+Across the 22 predictor configurations, cliff RMSE itself spans **0.7739 to 1.0141** on the
+official protocol, a relative range of **31.0%**, while the ratio built from it spans only
+**1.1297 (Local-KRR) to 1.2973 (1-nearest-neighbour)**, a relative range of **14.8%**. On the
+scaffold protocol the two figures are 26.3% and 11.3% (band **1.0770 to 1.1985**). Taking the
+ratio therefore discards roughly half the relative variation present in its own numerator.
 
-**Stated as:** *largely, not wholly, insensitive to the predictor.* The band is 0.17 wide on
-official, and the extremes resist explanation — the lowest and the highest both belong to local
-predictors, so locality does not order the band. No mechanism is offered for the spread. This is
-enough to defeat the use of the ratio as a measure of a model's cliff competence; it is **not** a
-claim that all models are equivalent, and [cui2026acanet] dominates its own fingerprint baseline
-on both subsets, so architecture does improve absolute error.
+Two further measurements say what kind of quantity the ratio is. Ranking the 22 configurations
+by cliff RMSE transfers between the protocols almost perfectly (**Spearman +0.951**,
+p = 1.1 × 10⁻¹¹); ranking them by the ratio transfers weakly (**+0.454**, p = 0.034). And the
+compression is **not** invariance: a paired per-target comparison between a tuned
+Tanimoto-kernel SVR and a crude similarity-weighted average of 16 training labels gives
+**−0.0318, cluster interval [−0.0533, −0.0159]** on the official protocol — resolvable — while
+the same comparison on the scaffold protocol gives **+0.0258, [−0.0154, +0.0664]**, reversing
+sign and losing resolution. Three implementations this project did not produce fall inside the
+band: GraphCliff from released checkpoints (1.2620) and retrained (1.2493)
+[kim2026graphcliff], and ACANet's released per-target results (1.2478) [cui2026acanet].
+
+**Stated as:** *the ratio is a compressed and protocol-dependent summary of a predictor.* It is
+**not** claimed to be independent of the model — it demonstrably is not — nor that all models
+are equivalent; [cui2026acanet] dominates its own fingerprint baseline on both subsets, so
+architecture does improve absolute error. What the measurements do establish is that the ratio
+carries about half the relative signal of the quantity it is derived from and induces an
+ordering that does not survive a change of protocol, which is weak ground for ranking
+architectures. The extremes also resist explanation: the lowest ratio on both protocols and the
+highest on the official protocol both belong to local predictors, so locality does not order
+the band, and no mechanism is offered for the spread.
+
+**Correction.** An earlier version of this entry quoted a paired difference of −0.0037
+[−0.0444, +0.0237] for the SVR-against-local-average comparison and described the two as
+statistically indistinguishable. That figure was measured on the **validation** partition and
+was mislabelled as a frozen-test result; the held-out values are those above. The direction of
+the overall claim is unchanged, but the held-out data resolve the comparison rather than
+leaving it open.
 
 **Prior art checked and not found.** [alamri2026] benchmarks 33 targets and compares cliff RMSE
 against *global* RMSE, never reconstructing a non-cliff RMSE, so it reports no ratio at all.
 [vantilborg2022] defines the metric; [kim2026graphcliff] and [cui2026acanet] report cliff RMSE
 per method without examining invariance.
 
-### O2. A closed-form account of subset-error inflation under conditioning, with a parameter-free prediction
+### O2. A closed-form account of subset-error inflation under conditioning, predicted without fitting the ratio
 
 *Calibration partition plus a degree distribution measured from the structures, 30/30 targets.*
 `results/descriptive/dev_degree_null.csv`, derivation in `DERIVATIONS.md` §1–§3.
@@ -54,10 +77,12 @@ conditioning a molecule's membership on `|e_i − e_j| > τ` gives
 Both expressions were re-derived independently during the audit and are correct.
 
 The consensus-graph degree of every molecule is then **measured** from the structures under the
-benchmark's own three-channel rule (mean 5.27 neighbours, median 3, 22% isolated), the selection
-moments are integrated by Gauss–Legendre quadrature over that distribution, and the only
-remaining freedom — a per-target noise level — is pinned by that target's own cliff fraction. The
-ratio becomes a prediction with no free parameter: **1.2733 predicted against 1.2411 observed**,
+benchmark's own three-channel rule (mean 5.27 neighbours, median 3, 22% isolated), and the
+selection moments are integrated by Gauss–Legendre quadrature over that distribution. Two
+scalars are calibrated per target: the noise level is pinned by that target's own cliff
+fraction, and the model-error variance follows from its observed mean squared error. The ratio
+is therefore predicted **without being fitted to the ratio**, which is the claim; it is not
+free of all calibration: **1.2733 predicted against 1.2411 observed**,
 signed residual **+0.0322**, correlation with the per-target observed ratio **+0.761**
 (p < 0.0001), implied noise median **0.525** log units against **0.514** measured directly from
 ChEMBL replicate pairs on the same targets [kramer2012].
@@ -148,7 +173,7 @@ label-free axis and a label-conditioned subset on the same footing at matched gr
   subset against an observed cliff RMSE near 0.78, with **26 of 30 targets at exactly zero**.
   Widening 2048 to 8192 bits moves the floor from 0.0080 to 0.0074 and removes no harmful group:
   **folding is irrelevant; the lever is counts and radius.** This is a *molecule-level*
-  measurement and must never be conflated with the *bit-level* rates of [li2026collisionfree].
+  measurement, which is a different quantity from the *bit-level* rates of [li2026collisionfree].
 * **The upstream metadata table is stale**: it matches the pre-correction release exactly on all
   30 targets and disagrees with the corrected data on **28 of 30** cliff counts, by up to +183.
 * **The published cliff labels reproduce at 0.9999** (5 mismatching molecules in 48 714) once two
@@ -183,8 +208,8 @@ that it is computable before any assay of the query. Five of this project's resu
 | graph models lose to fingerprints, and not because of cliffs | the GIN deficit is largest in the *smoothest* quartile |
 
 **The statistic used in O4 is his.** This project's `h(x)` is the similarity-weighted version of
-the same construction. It must be cited in the introduction, not in a late related-work paragraph,
-and must never be described as this project's metric.
+the same construction, and is cited as prior work wherever it appears. What this project adds is
+the matched-size comparison of §1, O4.
 
 ### R2. The cliff-label leak across the train/test split — [alamri2026]
 
@@ -320,7 +345,8 @@ Stated as limitations, not as caveats to be minimised.
 
 ## 5. One-line summary of the division
 
-**Ours:** the invariance of the ratio (O1), the closed form and its parameter-free fit (O2), the
+**Ours:** the compression and protocol-instability of the ratio (O1), the closed form and its
+prediction from measured degrees (O2), the
 affine bound (O3), the matched-size comparison and its robustness (O4), the collision floor and
 the data-audit findings (O5).
 **Not ours:** the label-free dispersion statistic and its behaviour against the applicability

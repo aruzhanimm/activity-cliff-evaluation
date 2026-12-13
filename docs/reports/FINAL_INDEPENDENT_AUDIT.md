@@ -2,8 +2,8 @@
 
 Written 2026-12-13 as an independent check: none of the results below were produced by the
 audit, and no earlier conclusion was accepted as given. The remit was a last methodological and
-technical check before any paper text is written. No new model was built, no completed
-experiment was re-run, and no result was adjusted to anyone's expectation.
+technical check of the completed study. No new model was built, no completed experiment was
+re-run, and no result was adjusted to an expected outcome.
 
 Everything stated here is traceable to a CSV or JSON under `audit/final_independent/` or
 `report/`, and to a script in the repository root. New code written for this audit:
@@ -396,7 +396,7 @@ produce (GraphCliff from checkpoints, GraphCliff retrained, ACANet released resu
 al. 2026 report no cliff/non-cliff ratio at all, so nothing in the recent literature touches this.
 **No prior art found. Strongest result.**
 
-**C2 — A closed-form account of why the ratio moves, with a parameter-free prediction.** The
+**C2 — A closed-form account of why the ratio moves, predicted without fitting the ratio.** The
 derivation is verified correct. With the consensus-graph degree distribution *measured* from the
 structures (mean 5.27 neighbours, median 3, 22% of molecules isolated) and the selection moments
 integrated by Gauss-Legendre quadrature, the only remaining freedom is the noise level, solved
@@ -535,7 +535,7 @@ The argument in five steps, each already evidenced:
    dataset composition. *(C1)*
 2. **Here is a mechanism that would produce exactly this, and it fits.** A closed form for
    conditioning a subset on the label being predicted, validated against Monte Carlo and then
-   parameter-free against a measured degree distribution, reproducing the observed ratio, its
+   against a measured degree distribution and two per-target scalars, reproducing the observed ratio, its
    cross-target variation, and a noise level that matches an independent ChEMBL measurement. It
    is presented as a **sufficient account that the metric cannot distinguish from the
    alternatives**, never as the established or sole cause — competing accounts are not excluded,
@@ -584,7 +584,7 @@ cliffs". All three are refuted or pre-empted by the material above.
 |---|---|---|
 | T1 | cliff/non-cliff ratio across 22 predictors, both protocols, frozen test | `results/frozen_test/table_frozen_ratios.csv` |
 | T2 | ratio from external implementations: GraphCliff ×2, ACANet, local mean | `results/external/graphcliff_per_target.csv`, `results/external/acanet_per_target.csv` |
-| T3 | degree-null prediction of the per-target ratio, parameter-free | `results/descriptive/dev_degree_null.csv` |
+| T3 | degree-null prediction of the per-target ratio, not fitted to the ratio | `results/descriptive/dev_degree_null.csv` |
 | T4 | representation sweep, paired cliff-RMSE, development **and** frozen test | `results/frozen_test/table_frozen_paired.csv` |
 | T5 | residual correction: development gain, test reversal, fixed SVR beating selection | `results/frozen_test/table_frozen_paired.csv` |
 | T6 | `lambda*` per subset and the oracle affine bound | `report/table_frontier_statistics_{official,scaffold}.csv` |
@@ -626,16 +626,15 @@ and G2 as the four main figures.
 * It did not re-examine the ten assumption sets of the noise-robustness analysis, the ChEMBL
   replicate extraction, or the GraphCliff and ACANet reproductions, all of which were checked by
   earlier passes and whose artefacts are present and complete.
-* It did not write any paper text, by instruction.
+* It did not extend to the manuscript, which is prepared separately.
 
 ---
 
 ## 13. Addendum, 2026-12-13: claims tightened and the paper package assembled
 
-The user approved this audit and closed the research phase. Two wording changes and one
-deliverable followed.
+The research phase closed with this audit. Two wording changes and one deliverable followed.
 
-**Two claims were tightened**, in this file and in `FINDINGS.md`, `STATUS.md`,
+**Two claims were tightened**, in this file and in `FINDINGS.md`,
 `RESEARCH_HISTORY.md`, `REVIEW_ASSESSMENT.md` and `FINAL_RESEARCH_REPORT.md`:
 
 1. **"Any of sixteen label-free axes" became "ten of sixteen".** The statistically supported count

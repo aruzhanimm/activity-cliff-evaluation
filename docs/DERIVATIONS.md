@@ -124,7 +124,7 @@ A2 is the load-bearing one. Under heavy-tailed noise the cross-target correlatio
 
 ---
 
-## 3. Making the prediction parameter-free
+## 3. Predicting the ratio without fitting it to the ratio
 
 ### 3.1 Adding model error
 
@@ -155,9 +155,11 @@ writing `g(e) = P(|e − e'| ≤ τ)` for a single partner, the molecule is non-
 
 and the non-cliff moment follows by subtraction as in §1.5. Both outer expectations are evaluated
 by **Gauss–Legendre quadrature** over `e` and by summation over the empirical degree
-distribution. Nothing is fitted except the single scalar `σ`, which is solved per target so that
-the predicted `p` equals that target's observed cliff fraction **exactly**. The ratio is then a
-prediction with no remaining freedom.
+distribution. The degree distribution is **measured**, not fitted. Two scalars are calibrated
+per target: `σ` is solved so that the predicted `p` equals that target's observed cliff
+fraction **exactly**, and the model-error variance then follows as `σ_f² = MSE − σ²` from that
+target's observed mean squared error. The ratio is therefore **predicted without being fitted
+to the ratio** — which is the claim — rather than free of all calibration.
 
 The degrees are measured, not assumed: the consensus graph is rebuilt from the structures under
 the benchmark's own three-channel rule, giving **mean 5.27 neighbours, median 3, and 22% of
