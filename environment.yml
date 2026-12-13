@@ -1,0 +1,22 @@
+# Conda environment for the analysis and figure pipeline.
+#   conda env create -f environment.yml && conda activate activity-cliff-evaluation
+#
+# This reproduces the macOS/arm64 analysis environment. The frozen evaluation itself ran
+# under the versions listed in docs/environments/linux-server.txt, which differ in
+# scikit-learn (1.9.0 there, 1.10.0 here); docs/REPRODUCIBILITY.md section 1 records the
+# measured effect of that difference.
+name: activity-cliff-evaluation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5
+  - pandas=2.3
+  - scipy=1.18
+  - scikit-learn=1.10
+  - rdkit=2026.09
+  - matplotlib=3.11
+  - pytest=9.2
+  - pip
+  - pip:
+      - rapidfuzz==3.14.7
