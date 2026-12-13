@@ -1,0 +1,553 @@
+{
+ "vantilborg2022": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/acs.jcim.2c01073",
+  "raw_type": "journal-article",
+  "title": "Exposing the Limitations of Molecular Machine Learning with Activity Cliffs",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2022,
+   12,
+   1
+  ]
+ },
+ "wu2018moleculenet": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1039/c7sc02664a",
+  "raw_type": "journal-article",
+  "title": "MoleculeNet: a benchmark for molecular machine learning",
+  "container": "Chemical Science",
+  "issued": [
+   2018
+  ]
+ },
+ "delaney2004esol": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci034243x",
+  "raw_type": "journal-article",
+  "title": "ESOL: Estimating Aqueous Solubility Directly from Molecular Structure",
+  "container": "Journal of Chemical Information and Computer Sciences",
+  "issued": [
+   2004,
+   3,
+   13
+  ]
+ },
+ "mobley2014freesolv": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1007/s10822-014-9747-x",
+  "raw_type": "journal-article",
+  "title": "FreeSolv: a database of experimental and calculated hydration free energies, with input files",
+  "container": "Journal of Computer-Aided Molecular Design",
+  "issued": [
+   2014,
+   6,
+   14
+  ]
+ },
+ "bemis1996": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/jm9602928",
+  "raw_type": "journal-article",
+  "title": "The Properties of Known Drugs. 1. Molecular Frameworks",
+  "container": "Journal of Medicinal Chemistry",
+  "issued": [
+   1996,
+   1,
+   1
+  ]
+ },
+ "rogers2010ecfp": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci100050t",
+  "raw_type": "journal-article",
+  "title": "Extended-Connectivity Fingerprints",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2010,
+   4,
+   28
+  ]
+ },
+ "fralish2023deepdelta": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1186/s13321-023-00769-x",
+  "raw_type": "journal-article",
+  "title": "DeepDelta: predicting ADMET improvements of molecular derivatives with deep learning",
+  "container": "Journal of Cheminformatics",
+  "issued": [
+   2023,
+   10,
+   27
+  ]
+ },
+ "harish2026roughness": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.21203/rs.3.rs-10071162/v1",
+  "raw_type": "posted-content",
+  "title": "Local structure-activity landscape roughness detects the activity-cliff failure mode that standard QSAR reliability methods miss",
+  "container": "",
+  "issued": [
+   2026,
+   7,
+   9
+  ]
+ },
+ "alamri2026": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.3390/ijms272210230",
+  "raw_type": "journal-article",
+  "title": "Target-Specific Benchmarking of Potency Prediction on Activity-Cliff Compounds Across 33 Human Protein Targets Using Inhibition Constants",
+  "container": "International Journal of Molecular Sciences",
+  "issued": [
+   2026,
+   11,
+   14
+  ]
+ },
+ "cui2026acanet": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1038/s41467-026-75713-2",
+  "raw_type": "journal-article",
+  "title": "Activity-cliff awareness enables robust graph learning for molecular property prediction",
+  "container": "Nature Communications",
+  "issued": [
+   2026,
+   7,
+   31
+  ]
+ },
+ "kim2026graphcliff": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1145/3770855.3818898",
+  "raw_type": "proceedings-article",
+  "title": "GraphCliff: Short-Long Range Gating for Modeling Critical Activity Changes Caused by Subtle Molecular Differences",
+  "container": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+  "issued": [
+   2026,
+   8,
+   8
+  ]
+ },
+ "sheridan2004": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci049782w",
+  "raw_type": "journal-article",
+  "title": "Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR",
+  "container": "Journal of Chemical Information and Computer Sciences",
+  "issued": [
+   2004,
+   10,
+   7
+  ]
+ },
+ "sheridan2015": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/acs.jcim.5b00110",
+  "raw_type": "journal-article",
+  "title": "The Relative Importance of Domain Applicability Metrics for Estimating Prediction Errors in QSAR Varies with Training Set Diversity",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2015,
+   6,
+   4
+  ]
+ },
+ "guha2008sali": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci7004093",
+  "raw_type": "journal-article",
+  "title": "Structure-Activity Landscape Index: Identifying and Quantifying Activity Cliffs",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2008,
+   2,
+   28
+  ]
+ },
+ "peltason2007sari": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/jm0705713",
+  "raw_type": "journal-article",
+  "title": "SAR Index: Quantifying the Nature of Structure-Activity Relationships",
+  "container": "Journal of Medicinal Chemistry",
+  "issued": [
+   2007,
+   9,
+   29
+  ]
+ },
+ "golbraikh2014modi": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci400572x",
+  "raw_type": "journal-article",
+  "title": "Data Set Modelability by QSAR",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2014,
+   1,
+   8
+  ]
+ },
+ "luqueruiz2018rmodi": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/acs.jcim.8b00188",
+  "raw_type": "journal-article",
+  "title": "Study of Data Set Modelability: Modelability, Rivality, and Weighted Modelability Indexes",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2018,
+   8,
+   27
+  ]
+ },
+ "aldeghi2022rogi": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/acs.jcim.2c00903",
+  "raw_type": "journal-article",
+  "title": "Roughness of Molecular Property Landscapes and Its Impact on Modellability",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2022,
+   9,
+   16
+  ]
+ },
+ "graff2023roughness": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1039/d3dd00088e",
+  "raw_type": "journal-article",
+  "title": "Evaluating the roughness of structure--property relationships using pretrained molecular representations",
+  "container": "Digital Discovery",
+  "issued": [
+   2023
+  ]
+ },
+ "toplak2014": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci4006595",
+  "raw_type": "journal-article",
+  "title": "Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2014,
+   2,
+   11
+  ]
+ },
+ "aniceto2016rdn": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1186/s13321-016-0182-y",
+  "raw_type": "journal-article",
+  "title": "A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood",
+  "container": "Journal of Cheminformatics",
+  "issued": [
+   2016,
+   12
+  ]
+ },
+ "sahlin2014": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1002/minf.201200131",
+  "raw_type": "journal-article",
+  "title": "Applicability Domain Dependent Predictive Uncertainty in QSAR Regressions",
+  "container": "Molecular Informatics",
+  "issued": [
+   2013,
+   10,
+   7
+  ],
+  "year_override_reason": "Crossref issued date 2013; journal issue Mol. Inform. 2014, 33(1)"
+ },
+ "sahigara2012": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.3390/molecules17054791",
+  "raw_type": "journal-article",
+  "title": "Comparison of Different Approaches to Define the Applicability Domain of QSAR Models",
+  "container": "Molecules",
+  "issued": [
+   2012,
+   4,
+   25
+  ]
+ },
+ "netzeva2005": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1177/026119290503300209",
+  "raw_type": "journal-article",
+  "title": "Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships",
+  "container": "Alternatives to Laboratory Animals",
+  "issued": [
+   2005,
+   4
+  ]
+ },
+ "norinder2014conformal": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci5001168",
+  "raw_type": "journal-article",
+  "title": "Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2014,
+   5,
+   21
+  ]
+ },
+ "hirschfeld2020": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/acs.jcim.0c00502",
+  "raw_type": "journal-article",
+  "title": "Uncertainty Quantification Using Neural Networks for Molecular Property Prediction",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2020,
+   7,
+   23
+  ]
+ },
+ "papadopoulos2002": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1007/3-540-36755-1_29",
+  "raw_type": "book-chapter",
+  "title": "Inductive Confidence Machines for Regression",
+  "container": "Lecture Notes in Computer Science",
+  "issued": [
+   2002
+  ]
+ },
+ "tropsha2010": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1002/minf.201000061",
+  "raw_type": "journal-article",
+  "title": "Best Practices for QSAR Model Development, Validation, and Exploitation",
+  "container": "Molecular Informatics",
+  "issued": [
+   2010,
+   7,
+   12
+  ]
+ },
+ "maggiora2006": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/ci060117s",
+  "raw_type": "journal-article",
+  "title": "On Outliers and Activity CliffsWhy QSAR Often Disappoints",
+  "container": "Journal of Chemical Information and Modeling",
+  "issued": [
+   2006,
+   7,
+   1
+  ]
+ },
+ "stumpfe2012": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/jm201706b",
+  "raw_type": "journal-article",
+  "title": "Exploring Activity Cliffs in Medicinal Chemistry",
+  "container": "Journal of Medicinal Chemistry",
+  "issued": [
+   2012,
+   1,
+   27
+  ]
+ },
+ "stumpfe2020advances": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1007/s10822-020-00315-z",
+  "raw_type": "journal-article",
+  "title": "Advances in exploring activity cliffs",
+  "container": "Journal of Computer-Aided Molecular Design",
+  "issued": [
+   2020,
+   5,
+   5
+  ]
+ },
+ "cruzmonteagudo2014": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1016/j.drudis.2014.02.003",
+  "raw_type": "journal-article",
+  "title": "Activity cliffs in drug discovery: Dr Jekyll or Mr Hyde?",
+  "container": "Drug Discovery Today",
+  "issued": [
+   2014,
+   8
+  ]
+ },
+ "dablander2023": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1186/s13321-023-00708-w",
+  "raw_type": "journal-article",
+  "title": "Exploring QSAR models for activity-cliff prediction",
+  "container": "Journal of Cheminformatics",
+  "issued": [
+   2023,
+   4,
+   17
+  ]
+ },
+ "kramer2012": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1021/jm300131x",
+  "raw_type": "journal-article",
+  "title": "The Experimental Uncertainty of Heterogeneous Public K_i Data",
+  "container": "Journal of Medicinal Chemistry",
+  "issued": [
+   2012,
+   5,
+   29
+  ]
+ },
+ "li2026collisionfree": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1186/s13321-026-01170-0",
+  "raw_type": "journal-article",
+  "title": "Collision-free morgan fingerprints: a principled approach to enhance machine learning performance and interpretability in chemistry",
+  "container": "Journal of Cheminformatics",
+  "issued": [
+   2026,
+   3,
+   2
+  ]
+ },
+ "huber2026counts": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1186/s13321-026-01245-y",
+  "raw_type": "journal-article",
+  "title": "Count your bits: fingerprint benchmarking to assess broad chemical space representation",
+  "container": "Journal of Cheminformatics",
+  "issued": [
+   2026,
+   6,
+   30
+  ]
+ },
+ "abe2026profiles": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1186/s13321-026-01210-9",
+  "raw_type": "journal-article",
+  "title": "Accurate prediction of activity cliff compounds based on bioactivity profiles depends on assay nearest neighbor relationships",
+  "container": "Journal of Cheminformatics",
+  "issued": [
+   2026,
+   6,
+   3
+  ]
+ },
+ "vamathevan2019": {
+  "source": "crossref",
+  "verified": true,
+  "doi": "10.1038/s41573-019-0024-5",
+  "raw_type": "journal-article",
+  "title": "Applications of machine learning in drug discovery and development",
+  "container": "Nature Reviews Drug Discovery",
+  "issued": [
+   2019,
+   4,
+   11
+  ]
+ },
+ "hu2026cliffsplit": {
+  "source": "datacite",
+  "verified": true,
+  "doi": "10.48550/arxiv.2605.17265",
+  "title": "When Molecular Similarity Works: Property Cliffs Reveal Hidden Errors",
+  "publisher": "arXiv",
+  "issued": [
+   2026
+  ],
+  "raw_type": "Preprint"
+ },
+ "dabrowski2026geometry": {
+  "source": "datacite",
+  "verified": true,
+  "doi": "10.48550/arxiv.2605.30831",
+  "title": "The Geometry of Activity Cliffs: Representation Dependence and Multi-Scale Characterization of Activity Landscapes",
+  "publisher": "arXiv",
+  "issued": [
+   2026
+  ],
+  "raw_type": "Preprint"
+ },
+ "harish2026code": {
+  "source": "datacite",
+  "verified": true,
+  "doi": "10.5281/zenodo.20603136",
+  "title": "Local Structure-Activity Landscape Roughness Predicts QSAR Error and Keeps Conformal Prediction Intervals Valid on Activity Cliffs",
+  "publisher": "Zenodo",
+  "issued": [
+   2026
+  ],
+  "raw_type": "Software"
+ },
+ "shen2026mpcd": {
+  "source": "datacite",
+  "verified": true,
+  "doi": "10.5281/zenodo.20608055",
+  "title": "MPCD: Benchmark datasets of molecular property cliff (MPC) in ACANet paper.",
+  "publisher": "Zenodo",
+  "issued": [
+   2026
+  ],
+  "raw_type": "Software"
+ },
+ "pedregosa2011sklearn": {
+  "source": "datacite",
+  "verified": true,
+  "doi": "10.48550/arxiv.1201.0490",
+  "title": "Scikit-learn: Machine Learning in Python",
+  "publisher": "arXiv",
+  "issued": [
+   2012
+  ],
+  "raw_type": "Text"
+ },
+ "_post_processing": {
+  "doi_case": "'10.48550/arxiv.' normalised to '10.48550/arXiv.'; DOIs are case-insensitive.",
+  "harish2026roughness": "journal={Research Square} and a note on version/date/code added by hand; Crossref returns no container title for this deposit.",
+  "pedregosa2011sklearn": "journal, year 2011, volume 12 and pages 2825--2830 added by hand from the JMLR record; JMLR issues no DOI, so the arXiv DOI is cited and the discrepancy is noted in the entry.",
+  "sahlin2014": "year set to the journal-issue year 2014; Crossref's issued date is the 2013 online publication.",
+  "hand_written_entries": [
+   "rdkit",
+   "moleculeace_software"
+  ]
+ }
+}
