@@ -1,8 +1,8 @@
 # What the activity-cliff metric of MoleculeACE measures
 
 Final research report, 2026-12-13, recomputed after the frozen evaluation closed at
-**540/540 cells** and revised the same day after an independent audit. No paper text has been
-written, by instruction.
+**540/540 cells** and revised the same day after an independent audit. It records the research
+results; the manuscript is kept separately.
 
 > **Read `FINAL_INDEPENDENT_AUDIT.md` before quoting anything from this report.** The audit
 > confirmed the data, provenance and statistics, and changed two things that matter here.

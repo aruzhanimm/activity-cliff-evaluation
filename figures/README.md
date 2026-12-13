@@ -9,6 +9,15 @@ PDF is vector with embedded Type-42 fonts and is sized for a two-column layout; 
 Where only a PNG exists, the figure was produced earlier in the study, before the figure code was
 standardised, and is 300 dpi.
 
+## Overview
+
+Produced by `activity_cliff.figures.overview_figures`.
+
+| figure | partition | content |
+|---|---|---|
+| `fig_pipeline.{pdf,png}` | --- | the experimental design, from benchmark through the held-out evaluation to the three analyses |
+| `fig_theory_fit.{pdf,png}` | calibration + whole dataset | predicted against observed cliff/non-cliff ratio per target. Source: `results/descriptive/dev_degree_null.csv` |
+
 ## Built for publication
 
 Produced by `activity_cliff.figures.paper_figures` from the audit tables.
@@ -54,7 +63,8 @@ Produced by `activity_cliff.analysis.analyze_results`.
 
 ## Reading the frozen-test figures
 
-The frozen test partition was evaluated once, after the protocols were written. The three
+The frozen test partition was evaluated once, after the protocols were written; earlier contact
+with its descriptive statistics is recorded in `docs/CONTRIBUTIONS.md` §4 item 10. The three
 publication figures are **post-hoc robustness checks** of an already-reported direction: the
 signal set, the orientations and the fixed fractions were fixed in the script before it ran, and
 every outcome is plotted — including the one that goes against the project's own statistic,

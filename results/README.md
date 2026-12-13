@@ -6,7 +6,7 @@ experimental protocols within a row.
 
 | directory | partition | what the numbers mean |
 |---|---|---|
-| `frozen_test/` | the official held-out test partition | **reportable results.** 540 cells, run once, after the protocol was written |
+| `frozen_test/` | the official held-out test partition | **reportable results.** 540 cells, evaluated once after the protocols were written (see `docs/CONTRIBUTIONS.md` §4 item 10 on earlier contact with this partition) |
 | `development/` | validation or calibration | model selection, orientation and tuning. Never reportable as performance |
 | `descriptive/` | the whole dataset | properties of the data and of the representation, not of any model |
 | `external/` | independent datasets | four ADMET regression sets and published per-target baselines |
@@ -39,7 +39,11 @@ agreeing exactly on the point estimate — see `docs/KNOWN_DISCREPANCIES.md`.
 
 | file | content |
 |---|---|
-| `table_frozen_ratios.csv` | cliff/non-cliff RMSE ratio, 22 predictors × 2 protocols |
+| `table_frozen_ratios.csv` | cliff/non-cliff RMSE ratio, 22 predictor configurations × 2 protocols |
+| `table_ratio_per_predictor.csv` | cliff RMSE, non-cliff RMSE and their ratio, per predictor and protocol |
+| `table_ratio_predictor_spread.csv` | the span of each quantity across predictors, and how the ranking transfers between protocols |
+| `table_ratio_paired_predictors.csv` | paired per-target ratio differences between selected predictor pairs |
+| `table_affine_oracle_bound.csv` | per cell: error before and after the oracle affine recombination, by subset |
 | `table_frozen_paired.csv` | paired cliff-RMSE differences, representations and fingerprint methods |
 | `table_ndse_matched.csv` | the three sizing arms of the matched-size comparison, summary |
 | `table_ndse_per_cell.csv` | the same, per cell |
