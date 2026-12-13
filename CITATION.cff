@@ -1,0 +1,71 @@
+cff-version: 1.2.0
+message: >-
+  If this repository is used in academic work, please cite it as below. The accompanying
+  manuscript has not been submitted or published; cite the repository, not a paper.
+
+# NOTE: the name below is taken from the public GitHub profile of the repository owner.
+# Add an ORCID identifier and an affiliation before submitting the manuscript; neither is
+# recorded in the project, so neither is stated here.
+authors:
+  - family-names: Kartam
+    given-names: Aruzhan
+    alias: aruzhanimm
+
+title: >-
+  Activity-cliff evaluation: selection effects and prospective difficulty assessment in
+  molecular machine learning
+abstract: >-
+  Code, experimental protocols, result tables and figures for a study of what the
+  activity-cliff root-mean-square error of the MoleculeACE benchmark measures. The study
+  examines the sensitivity of the cliff/non-cliff error ratio to the scored predictor,
+  derives a closed form for the inflation that follows from conditioning a subset on the
+  quantity being predicted, bounds post-hoc affine recombination of a global and a local
+  predictor, and compares label-free difficulty signals against the benchmark's
+  label-conditioned cliff subset at matched subset size.
+type: software
+version: 1.0.0
+date-released: "2026-12-13"
+license: MIT
+repository-code: "https://github.com/aruzhanimm/activity-cliff-evaluation"
+keywords:
+  - activity cliffs
+  - molecular machine learning
+  - QSAR
+  - benchmark evaluation
+  - conformal prediction
+  - cheminformatics
+
+references:
+  - type: article
+    title: >-
+      Exposing the limitations of molecular machine learning with activity cliffs
+    authors:
+      - family-names: van Tilborg
+        given-names: Derek
+      - family-names: Alenicheva
+        given-names: Alisa
+      - family-names: Grisoni
+        given-names: Francesca
+    journal: Journal of Chemical Information and Modeling
+    year: 2022
+    volume: 62
+    issue: 23
+    start: 5938
+    end: 5951
+    doi: 10.1021/acs.jcim.2c01073
+    notes: >-
+      The MoleculeACE benchmark this study evaluates. Its data are redistributed under the
+      MIT licence and are fetched, not vendored, by scripts/fetch_benchmark.sh.
+  - type: article
+    title: >-
+      Local structure-activity landscape roughness detects the activity-cliff failure mode
+      that standard QSAR reliability methods miss
+    authors:
+      - family-names: Harish
+        given-names: Krishna
+    journal: Research Square
+    year: 2026
+    doi: 10.21203/rs.3.rs-10071162/v1
+    notes: >-
+      Preprint, not peer reviewed. Prior work that defines the activity-free neighbourhood
+      dispersion statistic used here. The statistic is not a contribution of this repository.
