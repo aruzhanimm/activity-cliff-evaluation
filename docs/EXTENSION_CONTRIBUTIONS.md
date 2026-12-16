@@ -1,6 +1,6 @@
 # What the extension adds, what it takes away, and what the paper should now be
 
-Written 2026-12-15, in the same four-list form as `../paper_package/CONTRIBUTIONS.md`, which it
+Written 2026-12-15, in the same four-list form as `docs/CONTRIBUTIONS.md`, which it
 supplements rather than replaces. A claim appears in exactly one list. All four stages have been
 read out, the activity-cliff-aware architecture arm included.
 
@@ -117,9 +117,9 @@ the narrower one: what is lost is specifically chemistry whose chemotype the mod
 **Stated as:** an uncertainty estimate good enough to rank errors is not thereby good enough to
 choose what to assay; the pre-registered penalty neither helps nor demonstrably hurts, and
 subtracting a calibrated uncertainty reliably costs novel chemistry. This is the decision-level
-evaluation `../paper_package/CONTRIBUTIONS.md` limitation 14 says the project lacked.
+evaluation `docs/CONTRIBUTIONS.md` limitation 14 says the project lacked.
 
-**Two reviewer-motivated checks the claim has now survived** (`REVIEWER_EXTENSION_PROTOCOL.md`,
+**Two reviewer-motivated checks the claim has now survived** (`docs/protocols/REVIEWER_EXTENSION_PROTOCOL.md`,
 not pre-registered, declared before the numbers existed):
 
 * **A native pair.** With point predictions *and* uncertainty from the same random forest, the
@@ -280,7 +280,7 @@ the same protocol instability that the corrected O1 reports.
     diagnosed it on validation RMSE, which was equally diagnostic and was not consulted. The
     honest reading: the GraphCliff numbers are a fair comparison of a correctly-driven model, and
     one preprocessing decision behind them saw a test metric once. Recorded in
-    `EXTENSION_STATUS.md` as a deviation.
+    `docs/EXTENSION_STATUS.md` as a deviation.
 11. **ACANet was not retrained.** Only GraphCliff was brought onto this project's partitions;
     ACANet still enters through its released per-target results under its own protocol.
 12. **Stage 4's grid is exploratory and is not family-wise controlled as a whole.** Holm runs
@@ -390,13 +390,13 @@ numbers, with its declared family and its Holm correction; everything else label
 the text and not only in a table caption. The 80-comparison grid is a description of the grid. No
 interval that spans zero may be called equivalence.
 
-**Venue.** The closed phase's assessment (`../REVIEW_ASSESSMENT.md`) rated the diagnostic work
+**Venue.** The closed phase's assessment (the closed phase's venue assessment) rated the diagnostic work
 strong for IEEE Digital Generation and defensible for *J. Cheminform.*, *JCIM* or a NeurIPS
 Datasets and Benchmarks track. X3 moves the centre of gravity towards *J. Cheminform.* or *JCIM*,
 because the audience that needs the screening result is the one that runs the screens. The
 six-page IEEE version would have to drop Stage 2 and the panel detail.
 
-**What must not be claimed**, in addition to the six items in `../paper_package/README.md`:
+**What must not be claimed**, in addition to the six items in `docs/CONTRIBUTIONS.md`:
 
 7. **Not** that the selection mechanism has been tested and rejected. Stage 2 is a null of the
    design (Y7).

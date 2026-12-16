@@ -7,8 +7,8 @@ Running state, kept current so the work can be resumed after a context loss. Las
 
 | what | where |
 |---|---|
-| protocol, frozen before any model ran | `EXTENSION_PROTOCOL.md` |
-| data suitability audit | `DATA_AUDIT.md` |
+| protocol, frozen before any model ran | `docs/protocols/EXTENSION_PROTOCOL.md` |
+| data suitability audit | `docs/DATA_AUDIT_EXTENSION.md` |
 | manuscript and paper package as they stood before this work | `../backup_pre_extension_20261215/` + `../backup_pre_extension_20261215.sha256` (143 files) |
 | remote access helper, durable copy | `~/.activity_cliff_remote/jx2.py` + `server.env`; run with `/opt/anaconda3/bin/python3` |
 | extension tree on the server | `/home/jovyan/work/activity_cliff_extension/` — a sibling of the main project so nothing there is disturbed |
@@ -42,7 +42,7 @@ Progress check:
 ```bash
 /opt/anaconda3/bin/python3 jx2.py sh 'cd /home/jovyan/work/activity_cliff_extension &&
   for d in results_mtac_dev results_mtac results_graph_frozen; do
-    echo -n "$d: "; find extension_study/$d -mindepth 3 -maxdepth 3 -type d 2>/dev/null | wc -l; done'
+    echo -n "$d: "; find $d -mindepth 3 -maxdepth 3 -type d 2>/dev/null | wc -l; done'
 ```
 
 ## Decisions and deviations
@@ -53,7 +53,7 @@ Progress check:
 | 2026-12-15 | MTAC strata were first computed with a 5 % molecule-overlap rule, which put 18 eligible targets in a "secondary" bucket for sharing kinase chemistry. Corrected **before any model ran**: the primary stratum is defined by target identity (19 targets), with the structurally disjoint subset (7) kept as a declared robustness check. The first stratification produced no result and was not read. |
 | 2026-12-15 | The first Stage 1 launch picked up macOS AppleDouble files (`._X.csv`) as targets and failed on them. All partial cells were deleted, the files removed, and the runner now ignores hidden files. No result from that attempt was read or kept. |
 | 2026-12-15 | **The GraphCliff arm standardises the target on the fitting partition.** Their driver trains on MoleculeACE's `y` column (-log10(Ki/nM), near -1.5); this project's convention is pKi (near 7.5), and the regression head starts near zero, so the authors' own learning rate and epoch budget spent most of their steps walking the bias up. **The problem was diagnosed from the smoke cell's test RMSE — 1.49 against GINE's 0.69 — so the decision to standardise is not test-independent, and the arm is not described as such.** Validation RMSE would have been equally diagnostic and was not consulted. Centred and scaled on the **fitting partition only**, the smoke cell gives 0.67. Nothing in the architecture, the loss, the optimiser or the schedule is touched, and the statistics never see validation, calibration or test. Recorded because it is a change to how the authors' code is driven. |
-| 2026-12-15 | **Stage 3 restricted to the pre-declared 12-target fallback subset** (`EXTENSION_PROTOCOL.md` 4.3). At the observed rate -- 13 of 180 cells in 100 minutes with the CPU shared with Stage 1 -- the full grid needed about a day of wall clock that Stage 1 also needed. The subset was fixed from compound count and cliff fraction alone and written to `tables/graph_subset.csv` before any graph cell was read, and the restriction was applied before any graph result was inspected. The 13 cells already computed are kept; those outside the subset are reported as supplementary. |
+| 2026-12-15 | **Stage 3 restricted to the pre-declared 12-target fallback subset** (`docs/protocols/EXTENSION_PROTOCOL.md` 4.3). At the observed rate -- 13 of 180 cells in 100 minutes with the CPU shared with Stage 1 -- the full grid needed about a day of wall clock that Stage 1 also needed. The subset was fixed from compound count and cliff fraction alone and written to `tables/graph_subset.csv` before any graph cell was read, and the restriction was applied before any graph result was inspected. The 13 cells already computed are kept; those outside the subset are reported as supplementary. |
 | 2026-12-15 | Stage 1 re-sequenced so the difficulty family (the primary endpoint) ran on all eight CPU shards before the fingerprint family, instead of sharing cores with it. No cell was recomputed. |
 | 2026-12-15 | Six Stage 1 cells could not be computed: `CHEMBL331_Ki` (74 compounds) and `CHEMBL1827_Ki` (94) under splits `common.split_indices` refuses as too small. Both targets are already excluded by the quality criteria. Reported as failures, not worked around; the complete run is 192 cells, not 198. |
 | 2026-12-15 | GIN dropped from Stage 3. GINE supersedes it, the development read-out already covers all three architectures on all thirty targets, and the saving pays for the activity-cliff-aware arm. Declared before any Stage 3 cell was inspected. |
@@ -73,13 +73,13 @@ Progress check:
 ## Done since
 
 * **Stage 1** difficulty family complete (192 of 192 possible cells) and read out: E1, E3, E4, E5
-  in `EXTENSION_RESULTS.md`. E2 waits on the fingerprint family.
+  in `docs/EXTENSION_RESULTS.md`. E2 waits on the fingerprint family.
 * **Stage 2** complete: the replicate test (28 targets, 4 340 molecules) and the semi-synthetic
   control (30 targets, 3 noise distributions, 2 tie conditions).
 * **Stage 4** complete on both panels: 180 cells on MoleculeACE, 114 on the independent panel,
   read out into `tables/screening_endpoints_*.csv`.
 * `LITERATURE_UPDATE.md`, `references_extension.bib` (14 entries, every DOI resolved against
-  Crossref), `EXTENSION_RESULTS.md`, `EXTENSION_CONTRIBUTIONS.md`, `EXPERIMENT_MANIFEST.csv`,
+  Crossref), `docs/EXTENSION_RESULTS.md`, `docs/EXTENSION_CONTRIBUTIONS.md`, `EXPERIMENT_MANIFEST.csv`,
   seven figures in `figures/`, and a 16-test suite in `tests/` that passes alongside the
   project's own 34.
 
@@ -129,7 +129,7 @@ dataset added.
 | 11 | MTAC Stage 4 counts were quoted as 17 targets throughout | **18** under train_quantile90 on scaffold; the count is now given per block |
 | 12 | the Stage 1 Holm family was called "of five" on both protocols | **four** on scaffold — E3 solves the closed form on the official partitions only, so the correction there is weaker |
 
-**New in this pass** (`EXTENSION_PROTOCOL.md` §5.8 declares both post-hoc analyses):
+**New in this pass** (`docs/protocols/EXTENSION_PROTOCOL.md` §5.8 declares both post-hoc analyses):
 
 * `scripts/signed_conformal_sensitivity.py` → `tables/signed_conformal_{per_cell,endpoints}_*.csv`
   — the correctly specified one-sided 90 % bound from **signed** nonconformity scores. The
@@ -159,7 +159,7 @@ new table.
 ## Reviewer-motivated extension, 2026-12-15
 
 Two scientific objections to the finished manuscript, answered. **Pre-registered in
-`REVIEWER_EXTENSION_PROTOCOL.md` before any of the new numbers was computed**, and labelled
+`docs/protocols/REVIEWER_EXTENSION_PROTOCOL.md` before any of the new numbers was computed**, and labelled
 `reviewer` everywhere, never as a planned endpoint. No model was trained with new settings, no
 dataset or architecture was added; 294 cells were recomputed from the same data, the same
 partitions and the **stored** hyperparameters, and **180/180 and 114/114 reproduced their frozen
@@ -186,13 +186,13 @@ at ten clusters, not a second estimand, and **no interval was recomputed**.
 **New artefacts:** `native_screening_{per_cell,absolute,endpoints}_*.csv`,
 `native_probability_{quality,curve}_*.csv`, `model_comparison_12_targets.csv`,
 `estimand_check.csv`; figures `fig_potency`, `fig_budget`, `fig_native_arms`,
-`fig_probability_calibration`; and `extension_study/public_release/`, a staging area built by a
+`fig_probability_calibration`; and `the release staging area `, a staging area built by a
 script that enforces the distribution rules rather than trusting them.
 
 ## Research stage: closed
 
 **Closed 2026-12-15.** All four stages are read out, both review passes are applied, both
-post-hoc analyses are declared and run, and `PAPER_RESULTS_PACKAGE.md` indexes every number the
+post-hoc analyses are declared and run, and `docs/PAPER_RESULTS_PACKAGE.md` indexes every number the
 manuscript may quote with its source table, its role and its label use. 66 tests pass. The
 manifest lists 20 entries with none incomplete. Nothing further is planned on the experimental
 side; the next work is the manuscript, which the user has deferred to a separate pass.
@@ -209,7 +209,7 @@ limitation rather than pending work. Only GraphCliff was brought across, in
 ## Next
 
 1. Writing the manuscript, which the user has deferred to a separate pass;
-   `EXTENSION_CONTRIBUTIONS.md` §6 carries the recommended concept, and its central distinction is
+   `docs/EXTENSION_CONTRIBUTIONS.md` §6 carries the recommended concept, and its central distinction is
    the difference between predicting error and choosing molecules.
 2. Before any public release: the MTAC files under `data/mtac_raw/` and `data/mtac_panel/` must
    stay out of the repository — that deposit carries no licence. The vendored GraphCliff source

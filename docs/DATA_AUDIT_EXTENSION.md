@@ -9,13 +9,13 @@ an effect.
 Reproduce with:
 
 ```bash
-.venv/bin/python -I extension_study/scripts/audit_independent_data.py \
-    --mtac extension_study/data/mtac_raw --bench data --out extension_study/tables
-.venv/bin/python -I extension_study/scripts/audit_replicate_feasibility.py \
-    --cache analysis/chembl_cache --bench data --out extension_study/tables
-.venv/bin/python -I extension_study/scripts/stage_mtac_panel.py \
-    --mtac extension_study/data/mtac_raw --out extension_study/data/mtac_panel \
-    --tables extension_study/tables
+.venv/bin/python -I activity_cliff/extension/audit_independent_data.py \
+    --mtac the fetched MTAC deposit --bench data --out tables
+.venv/bin/python -I activity_cliff/extension/audit_replicate_feasibility.py \
+    --cache analysis/chembl_cache --bench data --out tables
+.venv/bin/python -I activity_cliff/extension/stage_mtac_panel.py \
+    --mtac the fetched MTAC deposit --out the staged MTAC panel \
+    --tables tables
 ```
 
 ---
@@ -43,7 +43,7 @@ Reproduce with:
 Consequences, and they are not negotiable:
 
 1. The files are used here **for analysis only**. They are stored under
-   `extension_study/data/mtac_raw/` and `extension_study/data/mtac_panel/`, which must be
+   `the fetched MTAC deposit/` and `the staged MTAC panel/`, which must be
    **excluded from any public release** of this project.
 2. The public repository may carry the **fetch script and the pinned commit hash**, never the
    files. This matches how the project already handles the MoleculeACE CSVs.

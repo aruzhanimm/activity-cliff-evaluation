@@ -1,5 +1,5 @@
 {
-  "script": "extension_study/scripts/audit_independent_data.py",
+  "script": "activity_cliff/extension/audit_independent_data.py",
   "generated": "2026-12-15T02:31:00",
   "python": "3.12.7",
   "platform": "macOS-26.2-arm64-arm-64bit",

@@ -1,15 +1,15 @@
 # Extension protocol — pre-registration
 
-Frozen **2026-12-15**, after `DATA_AUDIT.md` and before any model was fitted, any error computed
+Frozen **2026-12-15**, after `docs/DATA_AUDIT_EXTENSION.md` and before any model was fitted, any error computed
 or any result inspected on the data it governs. Deviations are recorded in
-`EXTENSION_STATUS.md` with their date and reason, never silently.
+`docs/EXTENSION_STATUS.md` with their date and reason, never silently.
 
 The extension builds on a closed research phase whose constraints carry over unchanged:
 
-* `../paper_package/README.md` — six claims that must not be made, and the blocking condition that
+* `docs/CONTRIBUTIONS.md` — six claims that must not be made, and the blocking condition that
   the label-free neighbourhood-dispersion statistic is **prior art** (Harish, Research Square
   `rs-10071162/v1`, 9 July 2026) and is never presented as this project's contribution.
-* `../paper_package/CONTRIBUTIONS.md` — what is original (O1–O5), replicated (R1–R8), refuted
+* `docs/CONTRIBUTIONS.md` — what is original (O1–O5), replicated (R1–R8), refuted
   (N1–N12) and unsupported.
 * `../FINAL_INDEPENDENT_AUDIT.md` — the audit that set those boundaries.
 
@@ -69,8 +69,8 @@ Unchanged from the closed phase, and reused rather than rewritten:
 
 ### 2.1 Data and strata
 
-The MTAC panel as staged in `extension_study/data/mtac_panel/`, with the strata fixed in
-`DATA_AUDIT.md` §1.6:
+The MTAC panel as staged in `the staged MTAC panel/`, with the strata fixed in
+`docs/DATA_AUDIT_EXTENSION.md` §1.6:
 
 * **Primary: 19 `primary_new_target` targets**, 26 973 compounds, 5 433 test, 1 959 test cliff.
 * Secondary: 6 `secondary_shared_target` targets — reported as a **reproduction**, never pooled.
@@ -112,7 +112,7 @@ table, labelled a reproduction.
 
 Every eligible target is run and reported. A target that errors is reported as a failure with its
 traceback, never dropped. **No target may be added to or removed from a stratum after any error
-has been computed.** All three strata are reported in `EXTENSION_RESULTS.md` even where they
+has been computed.** All three strata are reported in `docs/EXTENSION_RESULTS.md` even where they
 disagree.
 
 ---
@@ -129,7 +129,7 @@ should survive the swap.
 
 ### 3.2 Sample
 
-`DATA_AUDIT.md` §2 settles this in advance.
+`docs/DATA_AUDIT_EXTENSION.md` §2 settles this in advance.
 
 * **Primary sample: level L2, unconditioned** — molecules with measurements from ≥ 2 distinct
   ChEMBL documents *and* ≥ 2 distinct assays (7 676 molecules over 30 targets). For each molecule
@@ -391,7 +391,7 @@ analysis may be reported as pre-registered.
 Stage 1 and Stage 4 are the priorities. Stage 2 depends on data whose adequacy is already known to
 be limited; it runs on CPU alongside the others and is allowed to fail. Stage 3 runs on the GPUs
 independently. **No single expensive experiment may block the rest**; each stage writes its own
-tables and `EXTENSION_STATUS.md` records resumable state after every step.
+tables and `docs/EXTENSION_STATUS.md` records resumable state after every step.
 
 The manuscript is not rewritten until the new results have been checked. The existing manuscript
 and paper package are preserved in `../backup_pre_extension_20261215/` with a checksum list.

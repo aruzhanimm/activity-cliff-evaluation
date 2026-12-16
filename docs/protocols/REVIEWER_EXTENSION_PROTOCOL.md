@@ -1,6 +1,6 @@
 # Reviewer-motivated extension — pre-registration
 
-**Status: not part of the original pre-registration.** `EXTENSION_PROTOCOL.md` was frozen before
+**Status: not part of the original pre-registration.** `docs/protocols/EXTENSION_PROTOCOL.md` was frozen before
 Stage 1–4 ran. Everything in this document was added on 2026-12-15 in response to review of the
 finished manuscript, and every result it produces is labelled **reviewer-motivated** in the
 results package. None of it may be reported as a planned endpoint, and none of it changes the
@@ -100,7 +100,7 @@ P(Y ≥ t | x, D). Two estimators, both using only fit/validation/calibration in
    p̂(x) = F̂((ŷ(x) − t) / σ̂(x)), because Y ≥ t ⟺ z ≤ (ŷ − t)/σ̂. F̂ is computed with the
    standard (n+1) continuity correction so that p̂ ∈ (0, 1).
 
-**σ̂ is an error scale, not a verified standard deviation** (`EXTENSION_PROTOCOL.md` §5.5): the
+**σ̂ is an error scale, not a verified standard deviation** (`docs/protocols/EXTENSION_PROTOCOL.md` §5.5): the
 isotonic map is fitted on validation and rescaled by √(π/2) under a half-normal assumption whose
 tail is known to be too light. Variant 1 therefore inherits a distributional assumption that the
 data do not support, and variant 2 is included precisely because it does not. **Neither is
@@ -137,7 +137,7 @@ structures is an empirical question and is checked before any new interval is qu
 **What is checked:** for every endpoint already reported, the bootstrap mean against the point
 estimate, and the median of the draws against both. **What is done if they differ:** the
 discrepancy is quantified, the affected intervals are recomputed under the estimator that matches
-the reported point estimate, and the correction is documented in `EXTENSION_STATUS.md`. No
+the reported point estimate, and the correction is documented in `docs/EXTENSION_STATUS.md`. No
 interval is silently replaced.
 
 ---
@@ -160,7 +160,7 @@ informative.
 ## 6. Reporting rules
 
 1. Every number from this document is labelled **reviewer-motivated extension** wherever it
-   appears, and is listed with role `reviewer` in `PAPER_RESULTS_PACKAGE.md`.
+   appears, and is listed with role `reviewer` in `docs/PAPER_RESULTS_PACKAGE.md`.
 2. Holm correction runs within the same families as Stage 4 — the strategies compared against
    potency-only ranking, within one protocol, active definition, signal and metric — now with the
    two probability rules added to the family. The family size is reported with every corrected

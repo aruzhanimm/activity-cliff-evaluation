@@ -1,10 +1,10 @@
 # Extension results
 
 Written 2026-12-15 as the stages complete. Every number here was produced after
-`EXTENSION_PROTOCOL.md` was frozen, by the entry points listed in `EXPERIMENT_MANIFEST.csv`,
+`docs/protocols/EXTENSION_PROTOCOL.md` was frozen, by the entry points listed in `EXPERIMENT_MANIFEST.csv`,
 and every endpoint is reported whatever it gave. All four stages are complete.
 
-**Revised twice on 2026-12-15 after review**, and `EXTENSION_STATUS.md` lists all twelve
+**Revised twice on 2026-12-15 after review**, and `docs/EXTENSION_STATUS.md` lists all twelve
 corrections with what each was. The largest in place here: Stage 4's headline
 now uses the pre-registered active definition and separates the primary endpoint from the
 exploratory grid; Stage 1 E3 is reported per stratum and in a correlation form comparable with
@@ -13,9 +13,9 @@ conflated; the novel-scaffold harm endpoint is restricted to the protocol on whi
 defined; the conformal lower bound is no longer said to over-cover, because its ~95 % one-sided
 coverage follows from taking the quantile on absolute residuals; and the optimistic rule is no
 longer described as uniformly safe. Two **post-hoc** analyses were added and are declared as such
-in `EXTENSION_PROTOCOL.md` §5.8.
+in `docs/protocols/EXTENSION_PROTOCOL.md` §5.8.
 
-**Read `DATA_AUDIT.md` first.** It settles what the independent panel is and, in particular,
+**Read `docs/DATA_AUDIT_EXTENSION.md` first.** It settles what the independent panel is and, in particular,
 that the six targets it shares with MoleculeACE carry 99.71 % bit-identical measurements and are
 therefore a reproduction, not a validation.
 
@@ -42,7 +42,7 @@ while adding it costs nothing and sometimes gains a little.**
 
 ## Stage 1 — independent potency validation
 
-`extension_study/results_mtac/difficulty`, 192 of 198 cells. The six absent cells are
+`the per-molecule cells for mtac/difficulty`, 192 of 198 cells. The six absent cells are
 `CHEMBL331_Ki` (74 compounds) and `CHEMBL1827_Ki` (94) under splits that `common.split_indices`
 refuses as too small; both targets are **excluded by the quality criteria anyway**, and the
 refusal is reported rather than worked around.
@@ -419,7 +419,7 @@ official aggregates 17 and **scaffold aggregates 18**, because one of the two ta
 there recovers a usable pool under the scaffold split.
 `tables/screening_degenerate_pools_*.csv` carries the full list.
 
-**What is primary and what is exploratory.** `EXTENSION_PROTOCOL.md` §5.2 and §5.6 and the
+**What is primary and what is exploratory.** `docs/protocols/EXTENSION_PROTOCOL.md` §5.2 and §5.6 and the
 constants at the head of `screening_simulation.py` fix one primary cell before any result
 existed: Precision@K at the primary budget, **pKi ≥ 8.0 actives** (the fixed
 medicinal-chemistry criterion — the train-derived 90th percentile is the *secondary*
@@ -551,7 +551,7 @@ Three things follow, and they are the mechanism behind the rest of Stage 4.
 ### Post-hoc sensitivity: the correctly specified one-sided lower bound
 
 **This analysis was not pre-registered.** It was prompted by a review remark after Stage 4 had
-been read out, it is declared in `EXTENSION_PROTOCOL.md` §5.8, and nothing it finds may be quoted
+been read out, it is declared in `docs/protocols/EXTENSION_PROTOCOL.md` §5.8, and nothing it finds may be quoted
 as a planned result.
 
 **What was wrong with strategy 4, and what was not.** The strategy scores by ŷ − q̂ σ̂ where q̂ is
@@ -691,7 +691,7 @@ uses the same signal with the opposite sign, does not.
 
 ## Reviewer-motivated extension — native pairing and probability ranking
 
-**Not pre-registered.** `REVIEWER_EXTENSION_PROTOCOL.md` was written and frozen before any number
+**Not pre-registered.** `docs/protocols/REVIEWER_EXTENSION_PROTOCOL.md` was written and frozen before any number
 in this section was computed, in response to review of the finished manuscript. Nothing here is a
 planned endpoint and nothing here changes the status of Stage 1–4.
 

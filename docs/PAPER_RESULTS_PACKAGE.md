@@ -1,6 +1,6 @@
 # Verified results package for the manuscript
 
-Assembled 2026-12-15, after the review pass recorded in `EXTENSION_STATUS.md`. **Every number
+Assembled 2026-12-15, after the review pass recorded in `docs/EXTENSION_STATUS.md`. **Every number
 below was read back from the table named beside it on the day this file was written**; nothing is
 quoted from memory or from an earlier draft. The manuscript should take its numbers from here, and
 anything not listed here is not ready to be published.
@@ -14,7 +14,7 @@ Three columns decide how a number may be used:
 * **label use** — whether constructing the quantity touched a test label (`none` / `indirect` /
   `direct`). A `direct` number is a legitimate experimental condition, not a leak, but it must
   never be presented as something a practitioner could have computed in advance.
-* **source** — the file under `extension_study/tables/` the number comes from.
+* **source** — the file under `results/extension/` the number comes from.
 
 ---
 
@@ -55,7 +55,7 @@ redistributed.**
 | 1.22 | the six shared targets | **99.71 %** of 12 252 shared measurements bit-identical — a re-export, not a validation | `mtac_shared_molecule_pairs.csv` |
 | 1.23 | structural overlap with MoleculeACE | 0 % to **94.6 %** by target; the panel is independent by target, not by chemistry | `mtac_overlap_molecules.csv` |
 | 1.24 | target dependence | 19 primary targets collapse into **10** shared-molecule clusters, one of 16 kinases | `mtac_target_clusters.csv` |
-| 1.25 | cells that could not be computed | 6, on `CHEMBL331_Ki` (74 compounds) and `CHEMBL1827_Ki` (94); both targets already excluded on size | `EXTENSION_RESULTS.md` §Stage 1 |
+| 1.25 | cells that could not be computed | 6, on `CHEMBL331_Ki` (74 compounds) and `CHEMBL1827_Ki` (94); both targets already excluded on size | `docs/EXTENSION_RESULTS.md` §Stage 1 |
 
 ---
 
@@ -134,7 +134,7 @@ Holm over the family of four strategies.
 | 4.21 | risk–coverage | ensemble variance best: AURC 0.4109, Spearman 0.290 | secondary | `screening_risk_coverage_moleculeace.csv` |
 | 4.22 | degeneracy exclusion | fired on 2 of 19 panel targets under each definition; 0 of 30 on MoleculeACE | service | `screening_degenerate_pools_*.csv` |
 
-**Post-hoc sensitivity, declared in `EXTENSION_PROTOCOL.md` §5.8.** Not pre-registered; prompted
+**Post-hoc sensitivity, declared in `docs/protocols/EXTENSION_PROTOCOL.md` §5.8.** Not pre-registered; prompted
 by review after Stage 4 was read out. The calibration-partition scores are not on disk, so they
 were recomputed from the same data, the same partitions and the **stored** `svr_C`; every cell
 had to reproduce its frozen test predictions, σ̂ and `conformal_q` first, and **180 of 180 and
@@ -146,13 +146,13 @@ had to reproduce its frozen test predictions, σ̂ and `conformal_q` first, and 
 | 4.24 | **Precision@K: the loss shrinks by about a third and stays** | MoleculeACE official −0.0212 → **−0.0132** (38 % recovered, 5 → 4 of 5 significant); scaffold −0.0475 → **−0.0288** (39 %, 5 → 4); panel official −0.0744 → **−0.0457** (39 %, **5 → 5**); panel scaffold −0.0678 → **−0.0504** (26 %, 4 → 3). **No cell turns positive** | same |
 | 4.25 | **novel-scaffold share: nothing is recovered** | MoleculeACE official −0.0337 → **−0.0344** (5 of 5 significant both ways — the correct bound loses slightly *more* for three signals of five); panel official −0.0396 → −0.0333 (1 → 2 significant) | same |
 | 4.26 | **empirical one-sided coverage of the signed bound** | **0.895–0.909** against a nominal 0.900, both panels, both protocols, all five signals — against 0.940–0.961 for the two-sided edge. The correct construction is correctly covered **and** still loses hit rate | `screening_sigma_calibration_*.csv`, column `signed_bound_coverage` |
-| 4.27 | what this licenses | **Y2 survives**: a conformal lower bound is a poor screening score because of the reordering, not because the bound was too wide. The novelty cost is not a side effect of excess conservatism at all | `EXTENSION_RESULTS.md` §post-hoc |
+| 4.27 | what this licenses | **Y2 survives**: a conformal lower bound is a poor screening score because of the reordering, not because the bound was too wide. The novelty cost is not a side effect of excess conservatism at all | `docs/EXTENSION_RESULTS.md` §post-hoc |
 
 ---
 
 ## 4R. Reviewer-motivated extension (role: `reviewer`, **not pre-registered**)
 
-Pre-registered in `REVIEWER_EXTENSION_PROTOCOL.md` before any of these numbers existed. 294 cells
+Pre-registered in `docs/protocols/REVIEWER_EXTENSION_PROTOCOL.md` before any of these numbers existed. 294 cells
 recomputed from the same data, same partitions and **stored** hyperparameters; **180/180 and
 114/114 reproduced their frozen SVR predictions, RF predictions and σ̂ to 1e-8**. Arm A = SVR
 point predictions with RF-variance uncertainty (the Stage 4 pairing); arm B = **native**, both
@@ -170,7 +170,7 @@ from the same random forest.
 | R8 | the two estimators agree, in the typical cell | Spearman(gaussian, empirical) median **0.992** (MoleculeACE) and **0.976** (panel); mean 0.981 and 0.950. They fall below 0.80 in **0.8 %** and **3.7 %** of cells, worst 0.43. Both give the same conclusion, so the distributional assumption changes no finding — but do not write that it "does not matter" | `native_probability_quality_*.csv` |
 | R9 | **probability ranking vs potency-only** | native arm **0 significant wins, 0 significant losses** over 8 blocks, positive in 6, mean +0.0057 (gaussian) and +0.0033 (empirical); arm A 1 win, 0 losses. **The only strategies never significantly worse in either arm** | `native_screening_endpoints_*.csv` |
 | R10 | and not free | MoleculeACE official, native arm: unseen-scaffold share −0.029 (gaussian) / −0.027 (empirical), Top-K regret +0.082 / +0.099, recall +0.002 | same |
-| R11 | what it does to the manuscript's §IV argument | the **comparative** half is confirmed (probability beats both conformal bounds by 6–13 points of hit rate in every block); the **absolute** half is not (indistinguishable from ranking by ŷ) | `EXTENSION_RESULTS.md` §reviewer |
+| R11 | what it does to the manuscript's §IV argument | the **comparative** half is confirmed (probability beats both conformal bounds by 6–13 points of hit rate in every block); the **absolute** half is not (indistinguishable from ranking by ŷ) | `docs/EXTENSION_RESULTS.md` §reviewer |
 | R12 | **absolute values for every strategy** | random has the **highest** unseen-scaffold share of any strategy (0.3946 vs 0.2846 for potency-only): every informed rule trades novelty for yield | `native_screening_absolute_*.csv` |
 | R13 | **individual models, 12 common targets** | SVR 0.7961 cliff RMSE, GINE 0.8228, GraphCliff 0.8264, RF 0.8327, MPNN 0.8437, 16-NN mean 0.8787, 1-NN 1.0424 | `model_comparison_12_targets.csv` |
 | R14 | **a labelling correction** | the reference row `Global-selected` (0.8008) is a **selection rule** over SVR / RF / ET, not the Tanimoto SVR (0.7961). A table printing 0.8008 as "Tanimoto SVR" is mislabelled; G3 is unaffected and slightly strengthened | same |
@@ -209,7 +209,7 @@ hoc** or **reviewer** must be captioned as such.
 * **Any MTAC data file.** `data/mtac_raw/` and `data/mtac_panel/` carry no licence and must stay
   out of any public repository. The fetch script and the commit hash may be published; the
   vendored GraphCliff source may be released, because it is MIT and its `LICENSE` travels with it.
-* **The manuscript.** Deferred by instruction. `EXTENSION_CONTRIBUTIONS.md` §6 carries the
+* **The manuscript.** Deferred by instruction. `docs/EXTENSION_CONTRIBUTIONS.md` §6 carries the
   recommended concept and §6's final list the fifteen claims that must not be made.
 
 ---
@@ -217,13 +217,13 @@ hoc** or **reviewer** must be captioned as such.
 ## 7. How to re-derive everything here
 
 ```
-.venv/bin/python -m pytest extension_study/tests/ tests/ -q          # 63 tests
-.venv/bin/python -I extension_study/scripts/stage1_readout.py  ...   # Stage 1 tables
-.venv/bin/python -I extension_study/scripts/screening_readout.py ... # Stage 4 tables
-.venv/bin/python -I extension_study/scripts/uncertainty_calibration.py ...
-.venv/bin/python -I extension_study/scripts/stage3_readout.py  ...   # Stage 3 tables
-.venv/bin/python -I extension_study/scripts/extension_figures.py ... # all eight figures
-.venv/bin/python -I extension_study/scripts/build_manifest.py  ...   # the manifest
+.venv/bin/python -m pytest tests/ tests/ -q          # 63 tests
+.venv/bin/python -I activity_cliff/extension/stage1_readout.py  ...   # Stage 1 tables
+.venv/bin/python -I activity_cliff/extension/screening_readout.py ... # Stage 4 tables
+.venv/bin/python -I activity_cliff/extension/uncertainty_calibration.py ...
+.venv/bin/python -I activity_cliff/extension/stage3_readout.py  ...   # Stage 3 tables
+.venv/bin/python -I activity_cliff/extension/extension_figures.py ... # all eight figures
+.venv/bin/python -I activity_cliff/extension/build_manifest.py  ...   # the manifest
 ```
 
 The exact invocations, with every argument, are in each script's module docstring and in

@@ -92,7 +92,7 @@ what the penalty costs in chemical novelty.** That is the gap Stage 4 occupies.
 `../LITERATURE_REVIEW.md` §6 covers Kramer, Kalliokoski, Gedeck & Vulpetti 2012 and the project's
 own measurement from ChEMBL replicate pairs. The extension adds one finding of its own rather than
 a reference: **the MTAC panel and MoleculeACE share 12 252 molecule–target measurements and 99.71 %
-of them are bit-identical** (`DATA_AUDIT.md` §1.5), five years and six ChEMBL releases apart. Two
+of them are bit-identical** (`docs/DATA_AUDIT_EXTENSION.md` §1.5), five years and six ChEMBL releases apart. Two
 independent curations of the same public database are not two measurements. A reader who wants an
 independent potency replicate must go to the primary assay record, which is what Stage 2 does.
 
