@@ -1,12 +1,35 @@
 # What is ours, what is someone else's, what failed, and what is not supported
 
+> **Four claims in this file were revised by the extension study.** They are corrected in place
+> below and listed here so a reader meets them before the detail.
+>
+> 1. **The official test partition is not strictly held out.** Descriptive statistics of it were
+>    inspected before two design decisions, and three robustness analyses were specified after it
+>    had been read. It is the benchmark's own test split, used once for the frozen evaluation, and
+>    it is called the **frozen evaluation partition** here rather than held-out. §4 item 10 has the
+>    detail; the manuscript carries the same qualification.
+> 2. **The closed form is not externally validated at target level.** On 19 targets new to this
+>    project the per-target correlation falls from **+0.761 to +0.114** (p = 0.64) in the same
+>    Pearson form, and the apparently exact pooled agreement is a cancellation between strata
+>    (+0.115 on the shared targets against −0.111 on the structurally disjoint ones). What
+>    survives is the *level* of the ratio, which is all the selection argument needs.
+>    See `EXTENSION_RESULTS.md` §E3.
+> 3. **"Ten of sixteen signals" is specific to MoleculeACE.** On the independent panel **0 of 16**
+>    survive Holm correction on the official protocol and 7 of 16 on scaffold, although the
+>    ranking of the signals transfers (Spearman 0.72). Quote the primary axis and the transfer,
+>    not the count.
+> 4. **Screening results now cover a native predictor–uncertainty pair and probability ranking.**
+>    With point predictions and uncertainty from the same random forest the conclusion is
+>    unchanged, and ranking by an estimate of P(Y ≥ t | x) is well calibrated yet does not beat
+>    ranking by predicted potency. See `EXTENSION_RESULTS.md` §reviewer.
+
 Four lists, kept strictly apart. The division is the point of this file: a claim may appear in
 exactly one of them, and every entry carries the partition it was measured on, how many cells
 it rests on, and the file it can be checked against.
 
 Citation keys refer to `references.bib`. Partition names follow `docs/reports/PROVENANCE.md`:
 **fit** (70% of the official training partition), **validation** (15%), **calibration** (15%),
-**test** (the official held-out partition). The frozen test evaluation is 540 cells —
+**test** (the benchmark's own test split). The frozen evaluation is 540 cells —
 3 families × 30 targets × 2 protocols × 3 seeds — run once, after the protocol was written.
 Descriptive statistics of the test partition had been inspected before two earlier design
 decisions, which §4 item 10 records; "run once" refers to the evaluation itself, not to the
@@ -87,6 +110,13 @@ signed residual **+0.0322**, correlation with the per-target observed ratio **+0
 (p < 0.0001), implied noise median **0.525** log units against **0.514** measured directly from
 ChEMBL replicate pairs on the same targets [kramer2012].
 
+> **Revised.** On 19 independent targets the same account gives a signed residual of +0.0086 but
+> a per-target Pearson correlation of only **+0.114** (p = 0.64); on these 30 targets the 0.761 is
+> carried by one distant target, its Spearman being 0.396. The account reproduces the *level* of
+> the ratio on new data and does not predict which targets have high ratios. The selection
+> argument needs only the level, so the conclusion stands and the external-validation wording
+> does not.
+
 **Stated as:** *a sufficient account that the metric cannot distinguish from the alternatives.*
 It is **not** established that selection is the actual mechanism, that it is the only one, or
 that any share of the gap is attributable to it. See §4 for why.
@@ -137,14 +167,18 @@ Every interval excludes zero. Robustness, all on the frozen test partition:
 * **Across signals.** Sixteen label-free signals given the identical group size, predictions and
   leakage-free sizing, with Holm and Benjamini–Hochberg correction over the family:
   **10 of 16 beat the cliff label after Holm correction** (13 of 16 under BH) on each protocol.
-  The remaining six point the same way but are not resolvable.
+  The remaining six point the same way but are not resolvable. **This count is specific to
+  MoleculeACE**: on the independent panel, with 19 targets in 10 clusters, 0 of 16 survive Holm
+  on the official protocol and 7 of 16 on scaffold, while the ranking of the signals transfers at
+  Spearman 0.72. The count is power-limited; the primary axis result and the ranking transfer are
+  what generalise.
 * **Across predictors.** The contrast was recomputed for all 11 fingerprint-family predictors:
   **22 of 22** predictor–protocol readouts positive, **22 of 22** intervals excluding zero, from
   +0.078 to +0.358. The advantage is largest for the crudest predictors.
 * **Across property domains.** On four ADMET regression sets sharing no target or assay with the
   benchmark [fralish2023deepdelta, shen2026mpcd], the same endpoint under leakage-free sizing is
   **+0.3583 [+0.1351, +0.5255]**, 4 of 4 in the same direction.
-* **Monotonicity (pre-registered claim N1) holds on held-out data**: macro RMSE across h
+* **Monotonicity (pre-registered claim N1) holds on the frozen evaluation partition**: macro RMSE across h
   quartiles 0.4994 / 0.6097 / 0.7096 / 0.8840 on official (Q4/Q1 = 1.770, 23 of 30 targets
   individually monotone) and 0.6122 / 0.7381 / 0.8362 / 0.9620 on scaffold (1.571, 22 of 30).
 * Only **42.3%** of cliff compounds fall inside the h-hard subset on official (39.1% scaffold):

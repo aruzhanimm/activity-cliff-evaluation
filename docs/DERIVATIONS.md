@@ -173,6 +173,18 @@ absolute residual 0.1226, correlation with the per-target observed ratio **+0.76
 implied noise median **0.525** log units (IQR 0.504–0.550) against **0.514** measured from ChEMBL
 replicate pairs.
 
+**On data the account was never fitted to** (`results/extension/mtac_theory_by_stratum.csv`,
+19 targets new to this project): predicted **1.26684** against observed **1.25828**, signed
+residual **+0.00857**, mean absolute residual **0.2131**. The per-target correlation does **not**
+transfer — Pearson **+0.114** (p = 0.64) against +0.761 here, Spearman +0.274 against +0.396 —
+and the pooled figure across all 32 staged targets, a residual of −0.0031, is a cancellation
+between strata that over-predict by +0.115 and under-predict by −0.111. The implied noise does
+transfer: 0.511 against 0.514 measured.
+
+So the account reproduces the *level* of the ratio on independent targets and does not predict
+which targets have high ones. §3.3 is written in terms of the level and is unaffected; a reading
+that treats the 0.761 as a validated per-target noise model is not supported.
+
 ### 3.3 What this licenses
 
 A landscape containing **no** structure–activity discontinuity anywhere reproduces the observed
