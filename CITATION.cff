@@ -12,19 +12,21 @@ authors:
     alias: aruzhanimm
 
 title: >-
-  Activity-cliff evaluation: selection effects and prospective difficulty assessment in
-  molecular machine learning
+  Uncertainty-aware molecular screening: prediction reliability, activity cliffs and
+  chemical novelty
 abstract: >-
-  Code, experimental protocols, result tables and figures for a study of what the
-  activity-cliff root-mean-square error of the MoleculeACE benchmark measures. The study
-  examines the sensitivity of the cliff/non-cliff error ratio to the scored predictor,
-  derives a closed form for the inflation that follows from conditioning a subset on the
-  quantity being predicted, bounds post-hoc affine recombination of a global and a local
-  predictor, and compares label-free difficulty signals against the benchmark's
-  label-conditioned cliff subset at matched subset size.
+  Code, experimental protocols, result tables and figures for a study of what activity-cliff
+  evaluation measures and whether prediction uncertainty helps choose compounds to assay. The
+  study derives a closed form for the error inflation that follows from conditioning an
+  evaluation subset on the quantity being predicted, compares label-free difficulty signals
+  against the label-conditioned cliff subset at equal subset size on two potency benchmarks and
+  on graph architectures including one built for activity cliffs, tests the selection mechanism
+  directly against repeated bioactivity measurements, and evaluates six screening strategies and
+  two probability-of-activity comparators under a fixed assay budget, reporting hit rate
+  alongside the share of selected compounds whose scaffold is new to the model.
 type: software
-version: 1.0.0
-date-released: "2026-12-13"
+version: 2.0.0
+date-released: "2026-12-16"
 license: MIT
 repository-code: "https://github.com/aruzhanimm/activity-cliff-evaluation"
 keywords:
@@ -33,6 +35,8 @@ keywords:
   - QSAR
   - benchmark evaluation
   - conformal prediction
+  - uncertainty quantification
+  - virtual screening
   - cheminformatics
 
 references:
@@ -69,3 +73,56 @@ references:
     notes: >-
       Preprint, not peer reviewed. Prior work that defines the activity-free neighbourhood
       dispersion statistic used here. The statistic is not a contribution of this repository.
+  - type: article
+    title: >-
+      Target-specific benchmarking of potency prediction on activity-cliff compounds across
+      33 human protein targets using inhibition constants
+    authors:
+      - family-names: Alamri
+        given-names: Mohammed Musallam Mohammed
+      - family-names: Bhowmick
+        given-names: Shovonlal
+      - family-names: Bhole
+        given-names: Ritesh P.
+      - family-names: Chikhale
+        given-names: Rupesh
+      - family-names: Kute
+        given-names: Payal R.
+      - family-names: Islam
+        given-names: Md Ataul
+    journal: International Journal of Molecular Sciences
+    year: 2026
+    volume: 27
+    issue: 22
+    start: 10230
+    doi: 10.3390/ijms272210230
+    notes: >-
+      The independent potency panel used for external validation. Its deposit declares no
+      licence, so none of its data files are redistributed here; the pinned commit and the
+      fetch instructions are published instead.
+  - type: conference-paper
+    title: >-
+      GraphCliff: short-long range gating for modeling critical activity changes caused by
+      subtle molecular differences
+    authors:
+      - family-names: Kim
+        given-names: Hajung
+      - family-names: Park
+        given-names: Jueon
+      - family-names: Choe
+        given-names: Junseok
+      - family-names: Baek
+        given-names: Seungheun
+      - family-names: Hwang
+        given-names: Hyeon
+      - family-names: Kang
+        given-names: Jaewoo
+    collection-title: >-
+      Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2
+    year: 2026
+    start: 11260
+    end: 11271
+    doi: 10.1145/3770855.3818898
+    notes: >-
+      The activity-cliff-aware architecture evaluated here. Their implementation is vendored
+      unmodified under vendor/graphcliff with its MIT licence.
