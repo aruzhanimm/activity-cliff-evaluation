@@ -1,0 +1,20 @@
+{
+  "script": "extension_study/scripts/audit_independent_data.py",
+  "generated": "2026-12-15T02:31:00",
+  "python": "3.12.7",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "rdkit": "2026.09.3",
+  "criteria": {
+    "MIN_TOTAL": 150,
+    "MIN_TEST": 40,
+    "MIN_TEST_CLIFF": 10,
+    "MIN_TEST_NONCLIFF": 10,
+    "MAX_CLIFF_SHARE": 0.8,
+    "MIN_CLIFF_AGREEMENT": 0.98,
+    "DISJOINT_TEST_OVERLAP": 0.02
+  },
+  "n_mtac_targets": 33,
+  "n_benchmark_targets": 30
+}

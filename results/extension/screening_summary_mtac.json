@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-15T03:50:16",
+  "tag": "mtac",
+  "n_targets": 19,
+  "n_cells": 114,
+  "n_clusters": 10,
+  "degenerate_targets": {
+    "fixed_pki8": [
+      "CHEMBL301_Ki",
+      "CHEMBL4501_Ki"
+    ],
+    "train_quantile90": [
+      "CHEMBL203_Ki",
+      "CHEMBL301_Ki"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+target,eligible_quality,disqualifying_reasons,target_id_in_moleculeace,share_overlap_parent,share_overlap_parent_test,structurally_disjoint,in_robustness_subset,stratum
+5-HT7_receptor,True,,False,0.3420707732634338,0.3382352941176471,False,False,primary_new_target
+Acetylcholinesterase,True,,False,0.0057692307692307696,0.009433962264150943,True,True,primary_new_target
+Bcl-2,True,,False,0.0,0.0,True,True,primary_new_target
+CHEMBL1827,False,n_total<150; n_test<40; n_cliff_test<10,False,0.0,0.0,True,False,excluded
+CHEMBL1862,True,,True,0.9813895781637717,0.975609756097561,False,False,secondary_shared_target
+CHEMBL1907601,True,,False,0.010273972602739725,0.0,True,True,primary_new_target
+CHEMBL1936,True,,False,0.13038548752834467,0.14606741573033707,False,False,primary_new_target
+CHEMBL1978,True,,False,0.015444015444015444,0.0,True,True,primary_new_target
+CHEMBL203,True,,False,0.33015873015873015,0.3076923076923077,False,False,primary_new_target
+CHEMBL204,True,,True,0.9405940594059405,0.9318568994889267,False,False,secondary_shared_target
+CHEMBL214,True,,True,0.8086194302410519,0.8201701093560145,False,False,secondary_shared_target
+CHEMBL217,True,,False,0.5832929390854742,0.5891848264729621,False,False,primary_new_target
+CHEMBL2276,False,n_cliff_test<10,False,0.8288590604026845,0.8095238095238095,False,False,excluded
+CHEMBL233,True,,True,0.696604110813226,0.6822742474916388,False,False,secondary_shared_target
+CHEMBL261,True,,False,0.0011651131824234355,0.0016597510373443983,True,True,primary_new_target
+CHEMBL262,True,,True,0.7779799818016379,0.7692307692307693,False,False,secondary_shared_target
+CHEMBL267,True,,False,0.62217659137577,0.5959595959595959,False,False,primary_new_target
+CHEMBL2695,False,n_test<40; n_cliff_test<10,False,0.8594594594594595,0.7692307692307693,False,False,excluded
+CHEMBL279,True,,False,0.44479166666666664,0.46113989637305697,False,False,primary_new_target
+CHEMBL2842,True,,False,0.48997772828507796,0.5108695652173914,False,False,primary_new_target
+CHEMBL299,False,n_cliff_test<10,False,0.00904977375565611,0.021739130434782608,False,False,excluded
+CHEMBL301,True,,False,0.7075306479859895,0.6581196581196581,False,False,primary_new_target
+CHEMBL331,False,n_total<150; n_test<40; n_cliff_test<10,False,0.24324324324324326,0.375,False,False,excluded
+CHEMBL3371,True,,False,0.17204932472108045,0.1783625730994152,False,False,primary_new_target
+CHEMBL3587,False,n_test<40; n_cliff_test<10,False,0.9342105263157895,0.84375,False,False,excluded
+CHEMBL4040,False,n_cliff_test<10,False,0.5521235521235521,0.5283018867924528,False,False,excluded
+CHEMBL4072,True,,False,0.0,0.0,True,True,primary_new_target
+CHEMBL4282,True,,False,0.6171171171171171,0.6304347826086957,False,False,primary_new_target
+CHEMBL4482,True,,False,0.5564304461942258,0.5128205128205128,False,False,primary_new_target
+CHEMBL4501,True,,False,0.8806366047745358,0.8701298701298701,False,False,primary_new_target
+CHEMBL4792,True,,True,0.7242242242242243,0.7014925373134329,False,False,secondary_shared_target
+CHEMBL4816,False,n_total<150; n_test<40; n_cliff_test<10,False,0.9457364341085271,0.9285714285714286,False,False,excluded
+CHEMBL5023,True,,False,0.0,0.0,True,True,primary_new_target

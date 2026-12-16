@@ -1,0 +1,21 @@
+model,kind,frozen_name,protocol,what_it_is,rmse,cliff_rmse,noncliff_rmse,cliff_over_noncliff,n_targets
+Classical ensemble,ensemble,Ensemble,official,"mean of SVR, RF and ET",0.6973434085974564,0.8071201410918091,0.6396779719772205,1.3065220640780093,12
+Tanimoto SVR,individual model,SVR,official,"kernel regression, C on validation",0.6924633934248164,0.7961442228093949,0.6389889828043309,1.2798326796162234,12
+GINE,individual model,GINE-ens3,official,"graph isomorphism network with edge features, 3-seed ensemble",0.70889092605473,0.8227991998890629,0.6578051186424801,1.2992659533573423,12
+GraphCliff,individual model,GraphCliff-ens3,official,"short-long range gating, authors' architecture, 3-seed ensemble",0.7113968514444632,0.8264113541892414,0.6609291901992469,1.284364475784454,12
+Random forest,individual model,RF,official,"400 trees, leaf and features on validation",0.7229655008345839,0.8327367536097324,0.666722366355684,1.3030552971935636,12
+Extremely randomised trees,individual model,ET,official,"400 trees, settings on validation",0.7219409590005842,0.8383806619787461,0.6611025018885238,1.3107118321083355,12
+MPNN,individual model,MPNN-ens3,official,"message passing neural network, 3-seed ensemble",0.7369334104459689,0.8437385768422914,0.6923871572989405,1.270771122295324,12
+16-neighbour local mean,individual model,KNN,official,similarity-weighted mean of the 16 nearest fitting molecules,0.7502009372980573,0.8787313478795024,0.6866804905110478,1.306788184879618,12
+1-nearest neighbour,individual model,Nearest,official,the single most similar fitting molecule,0.8705991365276171,1.0423882737670649,0.7664193758444607,1.3926805073189137,12
+Validation-selected classical model,selection rule,Global-selected,official,"whichever of SVR / RF / ET had the lowest validation RMSE on that target - a selection rule, not a model",0.6982816589129969,0.8008232647195476,0.6443301257062878,1.277207401387099,12
+Classical ensemble,ensemble,Ensemble,scaffold,"mean of SVR, RF and ET",0.7974611902158176,0.9027137730836642,0.7439287538453717,1.2643438312615471,12
+Tanimoto SVR,individual model,SVR,scaffold,"kernel regression, C on validation",0.7968054135405068,0.8992187974979049,0.7463737655898014,1.2511576127200414,12
+Random forest,individual model,RF,scaffold,"400 trees, leaf and features on validation",0.8185766440804977,0.9155389450802667,0.7692056899998235,1.243019258459324,12
+GINE,individual model,GINE-ens3,scaffold,"graph isomorphism network with edge features, 3-seed ensemble",0.8163173252398433,0.9233394055668861,0.7613548932140702,1.2466248185821542,12
+Extremely randomised trees,individual model,ET,scaffold,"400 trees, settings on validation",0.8239868252335447,0.9348897925830072,0.7682671674064627,1.2643458891646437,12
+GraphCliff,individual model,GraphCliff-ens3,scaffold,"short-long range gating, authors' architecture, 3-seed ensemble",0.8378010291643124,0.9383079536407871,0.7831601718443776,1.2276646213940092,12
+16-neighbour local mean,individual model,KNN,scaffold,similarity-weighted mean of the 16 nearest fitting molecules,0.850831685904906,0.9508885595575384,0.7954780243359089,1.218412156756932,12
+MPNN,individual model,MPNN-ens3,scaffold,"message passing neural network, 3-seed ensemble",0.856208199664254,0.9570894439913483,0.8037361808778382,1.226003744587528,12
+1-nearest neighbour,individual model,Nearest,scaffold,the single most similar fitting molecule,1.021997330229821,1.1547310700311877,0.9462941889040247,1.2669004297095705,12
+Validation-selected classical model,selection rule,Global-selected,scaffold,"whichever of SVR / RF / ET had the lowest validation RMSE on that target - a selection rule, not a model",0.8021822557238205,0.9078922473784226,0.751106208567447,1.2565098643335657,12

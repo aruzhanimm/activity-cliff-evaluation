@@ -1,0 +1,11 @@
+{
+  "generated": "2026-12-15T03:29:58",
+  "tag": "moleculeace",
+  "n_targets": 30,
+  "n_cells": 180,
+  "n_clusters": 12,
+  "degenerate_targets": {
+    "fixed_pki8": [],
+    "train_quantile90": []
+  }
+}

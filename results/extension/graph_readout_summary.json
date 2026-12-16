@@ -1,0 +1,35 @@
+{
+  "generated": "2026-12-15T12:55:40",
+  "graph_cells": 79,
+  "shared_cells": 79,
+  "cells_used": 72,
+  "targets": [
+    "CHEMBL2034_Ki",
+    "CHEMBL2047_EC50",
+    "CHEMBL204_Ki",
+    "CHEMBL214_Ki",
+    "CHEMBL228_Ki",
+    "CHEMBL233_Ki",
+    "CHEMBL244_Ki",
+    "CHEMBL2835_Ki",
+    "CHEMBL287_Ki",
+    "CHEMBL2971_Ki",
+    "CHEMBL4203_Ki",
+    "CHEMBL4792_Ki"
+  ],
+  "n_clusters": 8,
+  "method_origin": {
+    "GINE-s0": "results_graph_frozen",
+    "GINE-s1": "results_graph_frozen",
+    "GINE-s2": "results_graph_frozen",
+    "GINE-ens3": "results_graph_frozen",
+    "MPNN-s0": "results_graph_frozen",
+    "MPNN-s1": "results_graph_frozen",
+    "MPNN-s2": "results_graph_frozen",
+    "MPNN-ens3": "results_graph_frozen",
+    "GraphCliff-s0": "results_graphcliff",
+    "GraphCliff-s1": "results_graphcliff",
+    "GraphCliff-s2": "results_graphcliff",
+    "GraphCliff-ens3": "results_graphcliff"
+  }
+}

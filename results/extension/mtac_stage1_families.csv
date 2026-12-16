@@ -1,0 +1,10 @@
+protocol,endpoint,statistic_name,statistic,p,p_holm,family_size,resolves_at_005,stratum,role
+official,E1,"difficulty axis minus cliff subset, prospective sizing",0.16930760261834232,0.0201,0.0402,5,True,primary_new_target,primary
+official,E2,"SVR-Tanimoto minus k=16 local mean, ratio",-0.07227701181650335,0.0114,0.0342,5,True,primary_new_target,"secondary, in the declared family"
+official,E3,"Pearson r, predicted vs observed per-target ratio",0.11430792914431373,0.6412419797603873,0.6412419797603873,5,False,primary_new_target,"secondary, in the declared family"
+official,E4,"Spearman, signal ranking MoleculeACE -> MTAC",0.7205882352941178,0.0011017357540910229,0.0044069430163640915,5,True,primary_new_target,"secondary, in the declared family"
+official,E5,Q4 minus Q1 macro RMSE,0.39668113751146267,0.0,0.0,5,True,primary_new_target,"secondary, in the declared family"
+scaffold,E1,"difficulty axis minus cliff subset, prospective sizing",0.23164834247272448,0.0,0.0,4,True,primary_new_target,primary
+scaffold,E2,"SVR-Tanimoto minus k=16 local mean, ratio",-0.006290037936867408,0.7726,0.7726,4,False,primary_new_target,"secondary, in the declared family"
+scaffold,E4,"Spearman, signal ranking MoleculeACE -> MTAC",0.7058823529411765,0.0015433531085605288,0.0030867062171210575,4,True,primary_new_target,"secondary, in the declared family"
+scaffold,E5,Q4 minus Q1 macro RMSE,0.39287666403544863,0.0,0.0,4,True,primary_new_target,"secondary, in the declared family"

@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-15T02:31:54",
+  "n_targets": 30,
+  "totals": {
+    "n_molecules": 76564,
+    "L0_molecules_2plus_measurements": 12991,
+    "L1_molecules_2plus_documents": 7676,
+    "L2_molecules_2plus_docs_and_assays": 7676,
+    "L3_molecules_with_non_identical_pair": 2598,
+    "L4_molecules_independent_after_collapse": 2492,
+    "L4_n_pairs": 47464
+  },
+  "targets_with_L4_at_least_30": 25,
+  "targets_with_L4_at_least_100": 8
+}

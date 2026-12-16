@@ -1,0 +1,49 @@
+{
+  "generated": "2026-12-15T03:15:08",
+  "cells": 192,
+  "targets": 33,
+  "skipped": [
+    {
+      "target": "CHEMBL1827_Ki",
+      "protocol": "scaffold",
+      "seed": 42,
+      "reason": "Split too small; report rather than silently changing split"
+    },
+    {
+      "target": "CHEMBL1827_Ki",
+      "protocol": "scaffold",
+      "seed": 44,
+      "reason": "Split too small; report rather than silently changing split"
+    },
+    {
+      "target": "CHEMBL331_Ki",
+      "protocol": "official",
+      "seed": 42,
+      "reason": "Split too small; report rather than silently changing split"
+    },
+    {
+      "target": "CHEMBL331_Ki",
+      "protocol": "official",
+      "seed": 43,
+      "reason": "Split too small; report rather than silently changing split"
+    },
+    {
+      "target": "CHEMBL331_Ki",
+      "protocol": "official",
+      "seed": 44,
+      "reason": "Split too small; report rather than silently changing split"
+    },
+    {
+      "target": "CHEMBL331_Ki",
+      "protocol": "scaffold",
+      "seed": 43,
+      "reason": "Split too small; report rather than silently changing split"
+    }
+  ],
+  "mean_agreement_with_published_rule": 1.0,
+  "mean_frac_published_nontest": 0.28745730455857643,
+  "mean_frac_restricted": 0.25942825161657773,
+  "mean_delta": -0.028029052941998683,
+  "total_labels_from_test_only": 6244,
+  "mean_share_label_from_test_only": 0.028029052941998683
+}

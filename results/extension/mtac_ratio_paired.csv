@@ -1,0 +1,7 @@
+protocol,comparison,mean,n_targets,n_clusters,cluster_ci_low,cluster_ci_high,p_two_sided,wins,stratum
+official,Global-selected - KNN,-0.07227701181650335,19,10,-0.21270810863270298,-0.014422138995617865,0.0114,7,primary_new_target
+scaffold,Global-selected - KNN,-0.006290037936867408,19,10,-0.09640882223299586,0.03206117137538756,0.7726,8,primary_new_target
+official,Global-selected - KNN,0.016990417896636727,6,5,-0.02905154232561773,0.05130082863311214,0.5215,4,secondary_shared_target
+scaffold,Global-selected - KNN,-0.003590686609586391,6,5,-0.07230213177373468,0.04483218518984638,0.9288,3,secondary_shared_target
+official,Global-selected - KNN,-0.19843538114400008,7,7,-0.338903370488847,-0.07581039981543718,0.0001,1,robustness_disjoint
+scaffold,Global-selected - KNN,-0.07874968567653007,7,7,-0.14818702084563265,-0.007823037200434535,0.0299,2,robustness_disjoint

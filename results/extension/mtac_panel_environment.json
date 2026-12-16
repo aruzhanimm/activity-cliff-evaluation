@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-15T02:33:39",
+  "n_targets": 33,
+  "n_clusters": 15,
+  "cluster_threshold": 0.1,
+  "cluster_sizes": {
+    "CHEMBL203_Ki": 16,
+    "5-HT7_receptor_Ki": 4,
+    "Acetylcholinesterase_Ki": 1,
+    "Bcl-2_Ki": 1,
+    "CHEMBL1827_Ki": 1,
+    "CHEMBL1907601_Ki": 1,
+    "CHEMBL1978_Ki": 1,
+    "CHEMBL204_Ki": 1,
+    "CHEMBL233_Ki": 1,
+    "CHEMBL261_Ki": 1,
+    "CHEMBL2842_Ki": 1,
+    "CHEMBL299_Ki": 1,
+    "CHEMBL4072_Ki": 1,
+    "CHEMBL4792_Ki": 1,
+    "CHEMBL5023_Ki": 1
+  }
+}

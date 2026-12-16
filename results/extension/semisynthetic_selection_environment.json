@@ -1,0 +1,11 @@
+{
+  "generated": "2026-12-15T03:34:09",
+  "sigma": 0.5,
+  "repeats": 10,
+  "protocol": "official",
+  "seeds": [
+    42
+  ],
+  "latent": "SVR-Tanimoto(C=3.0) fitted to the real potencies, used as a smooth latent field; no discontinuity is introduced anywhere",
+  "cliff_log_gap": 1.0
+}
