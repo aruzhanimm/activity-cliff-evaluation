@@ -22,7 +22,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-OPTIONAL = {"activity_cliff.experiments.graph_models"}  # needs the 'graph' extra (PyTorch)
+OPTIONAL = {"activity_cliff.experiments.graph_models",
+    "activity_cliff.extension.graphcliff_bridge",
+    "activity_cliff.extension.run_extension_graph",
+}  # needs the 'graph' extra (PyTorch)
 
 
 def check(label: str, fn) -> bool:
