@@ -15,7 +15,7 @@ Produced by `activity_cliff.figures.overview_figures`.
 
 | figure | partition | content |
 |---|---|---|
-| `fig_pipeline.{pdf,png}` | --- | the experimental design, from benchmark through the held-out evaluation to the three analyses |
+| `fig_pipeline.{pdf,png}` | --- | the experimental design, from benchmark through the frozen evaluation to the three analyses |
 | `fig_theory_fit.{pdf,png}` | calibration + whole dataset | predicted against observed cliff/non-cliff ratio per target. Source: `results/descriptive/dev_degree_null.csv` |
 
 ## Built for publication
@@ -76,4 +76,36 @@ Regenerate everything with:
 
 ```bash
 scripts/make_results.sh <frozen-results-root>
+```
+
+## Extension study
+
+Produced by `activity_cliff.extension.extension_figures`, each from a table under
+`results/extension/`. Single- or double-column IEEE widths; vector PDF plus 600 dpi PNG.
+
+| figure | partition | content |
+|---|---|---|
+| `extension/fig_cliff_pair.{pdf,png}` | the whole dataset | a real activity-cliff pair with the differing substructure highlighted, its measured potencies and all three similarity channels |
+| `extension/fig_dataset_overview.{pdf,png}` | the whole dataset | both panels: activity distributions, sizes, cliff prevalence and chemical space |
+| `extension/fig_potency.{pdf,png}` | the whole dataset | potency distributions of both panels against the pKᵢ ≥ 8 screening threshold |
+| `extension/fig_methodology.{pdf,png}` | --- | partitions, sizing rules and what each endpoint compares |
+| `extension/fig_independent.{pdf,png}` | test | the primary endpoint under every sizing rule, each tagged by whether it reads a test label, and the quartile curve |
+| `extension/fig_signal_comparison_panels.{pdf,png}` | test | label-free signals with intervals, both panels |
+| `extension/fig_selection_effect.{pdf,png}` | test + replicate subset | the closed form per target, the replicate test and the semi-synthetic control |
+| `extension/fig_graph.{pdf,png}` | test | ratio bands of the three model families on the 12 common targets |
+| `extension/fig_screening.{pdf,png}` | test | discovery and hit rate against assay budget, and the novel-scaffold cost |
+| `extension/fig_budget.{pdf,png}` | test | cumulative actives found and hit rate against budget, single column |
+| `extension/fig_conformal_sensitivity.{pdf,png}` | test | **post hoc**: the two-sided interval's lower edge against a true one-sided 90 % bound |
+| `extension/fig_native_arms.{pdf,png}` | test | **reviewer-motivated**: every strategy in the mismatched and the native predictor–uncertainty arm |
+| `extension/fig_probability_calibration.{pdf,png}` | test | **reviewer-motivated**: reliability of both P(Y ≥ t) estimators on both panels |
+
+Figures marked post hoc or reviewer-motivated were added after the manuscript was drafted and
+are labelled as such wherever they appear; `docs/protocols/REVIEWER_EXTENSION_PROTOCOL.md` §5
+records what prompted each.
+
+Regenerate with:
+
+```bash
+python -m activity_cliff.extension.extension_figures --tables results/extension \
+    --data data --mtac $MTAC_PANEL --out figures/extension
 ```

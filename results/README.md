@@ -6,11 +6,12 @@ experimental protocols within a row.
 
 | directory | partition | what the numbers mean |
 |---|---|---|
-| `frozen_test/` | the official held-out test partition | **reportable results.** 540 cells, evaluated once after the protocols were written (see `docs/CONTRIBUTIONS.md` §4 item 10 on earlier contact with this partition) |
+| `frozen_test/` | the benchmark's own test partition | **reportable results.** 540 cells, evaluated once after the protocols were written (see `docs/CONTRIBUTIONS.md` §4 item 10 on earlier contact with this partition) |
 | `development/` | validation or calibration | model selection, orientation and tuning. Never reportable as performance |
 | `descriptive/` | the whole dataset | properties of the data and of the representation, not of any model |
 | `external/` | independent datasets | four ADMET regression sets and published per-target baselines |
 | `audit/` | the stored artefacts | verification evidence: completeness, identity of joins, size of the label leak |
+| `extension/` | the independent panel and the screening pools | the extension study's aggregate tables: data audit, the five Stage 1 endpoints, the replicate-measurement arms, the graph read-outs, screening on both panels, uncertainty calibration, the native and probability arms, the per-model comparison and the estimand check |
 
 A cell is one (family, target, protocol, seed). The frozen evaluation is 3 families × 30 targets
 × 2 protocols × 3 seeds = 540 cells. Per-target values are averaged over the three seeds before
