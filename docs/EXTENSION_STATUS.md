@@ -1,7 +1,8 @@
 # Extension status
 
-Running state, kept current so the work can be resumed after a context loss. Last updated
-**2026-12-15**.
+The run as it was executed: where each stage ran, what was decided along the way, and what was
+revised under review. The research stage closed on **2026-12-15**; this is the record of it, not
+a live status board.
 
 ## Where things are
 
@@ -9,47 +10,35 @@ Running state, kept current so the work can be resumed after a context loss. Las
 |---|---|
 | protocol, frozen before any model ran | `docs/protocols/EXTENSION_PROTOCOL.md` |
 | data suitability audit | `docs/DATA_AUDIT_EXTENSION.md` |
-| manuscript and paper package as they stood before this work | `../backup_pre_extension_20261215/` + `../backup_pre_extension_20261215.sha256` (143 files) |
-| remote access helper, durable copy | `~/.activity_cliff_remote/jx2.py` + `server.env`; run with `/opt/anaconda3/bin/python3` |
-| extension tree on the server | `/home/jovyan/work/activity_cliff_extension/` — a sibling of the main project so nothing there is disturbed |
+| result tables and the experiment manifest | `results/extension/` |
+| figures | `figures/extension/` |
+| the closed phase this work extends, as it stood beforehand | archived outside the repository with a checksum list of its 143 files |
 
-The server tree carries its own copies of `common.py`, `experiment.py`, `difficulty_analysis.py`,
-`baselines.py`, `cluster_statistics.py`, `graph_models.py`, verified byte-identical to this
-repository. The main project's root on the server still holds **stale** copies of `baselines.py`
-and `graph_models.py`; the extension does not use them.
+The stages that needed two GPUs ran on a remote host, from a copy of `common.py`,
+`experiment.py`, `difficulty_analysis.py`, `baselines.py`, `cluster_statistics.py` and
+`graph_models.py` verified byte-identical to this repository before any cell was computed.
 
 ## Compute
 
-Remote: 2 × RTX A6000 (49 GB each), 10 cores, 62 GB, 2.1 TB free.
+The model-fitting stages ran on a 10-core Linux host with 2 × RTX A6000 (49 GB each), 62 GB RAM;
+the read-outs and the screening simulation run on a laptop CPU.
 
-| stage | what runs | where | state |
+| stage | what ran | where | state |
 |---|---|---|---|
-| 1 | fingerprint development → fingerprint report → difficulty report, 198 cells each, MTAC panel | 8 CPU shards, `launch_stage1.sh` | **running** |
-| 3 | GINE + MPNN, 180 cells, MoleculeACE frozen partitions | 2 GPU shards, `launch_stage3.sh` | **running** |
-| 2 | replicate-measurement selection test | local, CPU | code being written |
-| 4 | screening simulation | local, reads Stage 1 and the existing frozen cells | code being written |
+| 1 | fingerprint development → fingerprint report → difficulty report, 198 cells each, MTAC panel | 8 CPU shards | complete, 192 of 198 cells (§Stage 1) |
+| 2 | replicate-measurement selection test | CPU, reads the ChEMBL cache | complete |
+| 3 | GINE + MPNN, then GraphCliff, on the MoleculeACE frozen partitions | 2 GPU shards | complete on the pre-declared 12-target subset |
+| 4 | screening simulation | CPU, reads Stage 1 and the existing frozen cells | complete, 294 cells |
 
-Resume any run by re-invoking its launch script: every cell is flock-protected, staged, validated
-and skipped if already present.
-
-```bash
-cd ~/.activity_cliff_remote
-/opt/anaconda3/bin/python3 jx2.py sh 'cd /home/jovyan/work/activity_cliff_extension && nohup setsid ./launch_stage1.sh > logs/stage1_master.log 2>&1 < /dev/null &'
-```
-
-Progress check:
-
-```bash
-/opt/anaconda3/bin/python3 jx2.py sh 'cd /home/jovyan/work/activity_cliff_extension &&
-  for d in results_mtac_dev results_mtac results_graph_frozen; do
-    echo -n "$d: "; find $d -mindepth 3 -maxdepth 3 -type d 2>/dev/null | wc -l; done'
-```
+Every cell is flock-protected, staged, validated and skipped if already present, so an
+interrupted run is resumed by re-invoking the same entry point. `EXPERIMENT_MANIFEST.csv` lists
+the entry point, the expected and found cell counts and the script checksum for each row above.
 
 ## Decisions and deviations
 
 | date | item |
 |---|---|
-| 2026-12-15 | `jx.py` appeared dead; the cause was a blackholed Cloudflare address on the websocket path, not the server. `jx2.py` pins a reachable address. The helper and credentials now have a durable copy outside the scratchpad. |
+| 2026-12-15 | The remote execution channel appeared dead; the cause was a blackholed address on the websocket path behind the host's CDN, not the server itself. The access helper was changed to pin a reachable address before retrying. No run was affected. |
 | 2026-12-15 | MTAC strata were first computed with a 5 % molecule-overlap rule, which put 18 eligible targets in a "secondary" bucket for sharing kinase chemistry. Corrected **before any model ran**: the primary stratum is defined by target identity (19 targets), with the structurally disjoint subset (7) kept as a declared robustness check. The first stratification produced no result and was not read. |
 | 2026-12-15 | The first Stage 1 launch picked up macOS AppleDouble files (`._X.csv`) as targets and failed on them. All partial cells were deleted, the files removed, and the runner now ignores hidden files. No result from that attempt was read or kept. |
 | 2026-12-15 | **The GraphCliff arm standardises the target on the fitting partition.** Their driver trains on MoleculeACE's `y` column (-log10(Ki/nM), near -1.5); this project's convention is pKi (near 7.5), and the regression head starts near zero, so the authors' own learning rate and epoch budget spent most of their steps walking the bias up. **The problem was diagnosed from the smoke cell's test RMSE — 1.49 against GINE's 0.69 — so the decision to standardise is not test-independent, and the arm is not described as such.** Validation RMSE would have been equally diagnostic and was not consulted. Centred and scaled on the **fitting partition only**, the smoke cell gives 0.67. Nothing in the architecture, the loss, the optimiser or the schedule is touched, and the statistics never see validation, calibration or test. Recorded because it is a change to how the authors' code is driven. |
@@ -186,8 +175,8 @@ at ten clusters, not a second estimand, and **no interval was recomputed**.
 **New artefacts:** `native_screening_{per_cell,absolute,endpoints}_*.csv`,
 `native_probability_{quality,curve}_*.csv`, `model_comparison_12_targets.csv`,
 `estimand_check.csv`; figures `fig_potency`, `fig_budget`, `fig_native_arms`,
-`fig_probability_calibration`; and `the release staging area `, a staging area built by a
-script that enforces the distribution rules rather than trusting them.
+`fig_probability_calibration`; and a release staging area, built by a script that enforces the
+distribution rules rather than trusting them.
 
 ## Research stage: closed
 

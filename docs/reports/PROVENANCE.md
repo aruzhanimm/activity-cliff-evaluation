@@ -124,7 +124,7 @@ the run that produced them.
 | script | output |
 |---|---|
 | `src/activity_cliff/experiments/run_frozen.py` | the 540 cells, restartable, validated on write |
-| `sweep.py` | watcher that recomputes absent cells after a worker dies |
+| `scripts/sweep_missing_cells.py` | watcher that recomputes absent cells after a worker dies |
 | `src/activity_cliff/analysis/ndse_analysis.py` | `results/frozen_test/table_ndse_matched.csv`, `results/frozen_test/table_ndse_per_cell.csv` |
 | `src/activity_cliff/analysis/frozen_summary.py` | `results/frozen_test/table_frozen_ratios.csv`, `results/frozen_test/table_frozen_paired.csv` |
 | `src/activity_cliff/analysis/frontier_analysis.py` | `table_frontier_*_{official,scaffold}.csv` |

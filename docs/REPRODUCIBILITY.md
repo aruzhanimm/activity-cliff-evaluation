@@ -162,9 +162,9 @@ the key and additionally assert that the two families' cliff flags agree per mol
 | development runs | `results_dev/`, `results_baselines_dev/`, `results_graph_dev/`, `results_difficulty_dev_v2/` |
 | data audit, floors, collision taxonomy | `audit/` |
 | final independent audit outputs | `audit/final_independent/` |
-| published tables and figures | `report/` |
-| superseded artefacts, kept | `report/superseded_2026-12-13/` |
-| this package | `paper_package/` |
+| published tables and figures | `results/`, `figures/` |
+| superseded artefacts | kept in the research archive, not published here |
+| protocols, derivations, reports | `docs/` |
 
 Within a frozen cell: `audit.json` (full provenance: data hash, seed, protocol, partition sizes,
 library versions, selected hyperparameters, timings), `split.csv` (canonical structure, scaffold,
@@ -178,10 +178,11 @@ official split, assigned role — **one row per dataset molecule, in dataset ord
 
 1. **The ENPP2 external arm's artefacts are local only** and were not re-derived during the audit.
 2. **The graph family has no frozen test read-out** (8 of 180 cells, deliberately withdrawn).
-3. **One read-out had no saved code and was rewritten.** `report/table_ndse_external_admet.csv`
+3. **One read-out had no saved code and was rewritten.** The original ADMET read-out table
    was produced by a script that was never committed; `src/activity_cliff/analysis/external_ndse_readout.py` regenerates it
-   from the stored per-molecule artefacts and asserts agreement at `rtol = 1e-9`. The original
-   table is retained under `report/superseded_2026-12-13/`.
+   from the stored per-molecule artefacts and asserts agreement at `rtol = 1e-9`. The regenerated
+   table is `results/external/table_ndse_external_admet_v2.csv`; the original is retained in the
+   research archive, not here (`docs/KNOWN_DISCREPANCIES.md` §3).
 4. **A stale-code hazard was found and removed.** On the compute host, the project root held
    older copies of `src/activity_cliff/cluster_statistics.py` and
    `src/activity_cliff/experiments/experiment.py` than the working directory the frozen run

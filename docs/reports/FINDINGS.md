@@ -21,7 +21,7 @@ archive SHA-256 `3112ecd7...`, 30 targets, 48 714 molecules.
   in 48 714). Two details must be matched: `MakeScaffoldGeneric` applies to the whole
   molecule, and NumPy's `+` on boolean arrays is logical OR, so the upstream
   `sim == 1` means "at least one of three measures". There is no upstream bug.
-* **`metadata/datasets.csv` is stale.** It matches the pre-correction release exactly
+* **The benchmark's own `metadata/datasets.csv` is stale.** It matches the pre-correction release exactly
   on all 30 targets and disagrees with the corrected data on 28/30 cliff counts, by up
   to +183. Cliff counts must be recomputed from the corrected CSVs.
 * The 2023 correction changed 1 739 cliff labels, 11 372 split assignments and 5 004

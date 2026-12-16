@@ -72,8 +72,8 @@ See `docs/protocols/PROTOCOL_NDSE.md` section 8 and `docs/reports/RESEARCH_HISTO
 
 ## 3. One table was regenerated from its artefacts
 
-`report/table_ndse_external_admet.csv` was produced during the study by a script that was never
-saved. `src/activity_cliff/analysis/external_ndse_readout.py` regenerates it from the stored
+The original ADMET read-out table was produced during the study by a script that was never
+saved, and is not published here. `src/activity_cliff/analysis/external_ndse_readout.py` regenerates it from the stored
 per-molecule artefacts and asserts agreement with the original at `rtol = 1e-9` on all four
 datasets. The regenerated table, published here as
 `results/external/table_ndse_external_admet_v2.csv`, additionally carries the leakage-free and

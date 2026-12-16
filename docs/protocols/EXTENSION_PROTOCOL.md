@@ -69,7 +69,7 @@ Unchanged from the closed phase, and reused rather than rewritten:
 
 ### 2.1 Data and strata
 
-The MTAC panel as staged in `the staged MTAC panel/`, with the strata fixed in
+The MTAC panel as staged in `$MTAC_PANEL` (outside the repository), with the strata fixed in
 `docs/DATA_AUDIT_EXTENSION.md` §1.6:
 
 * **Primary: 19 `primary_new_target` targets**, 26 973 compounds, 5 433 test, 1 959 test cliff.

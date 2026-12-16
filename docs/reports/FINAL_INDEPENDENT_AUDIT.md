@@ -646,7 +646,8 @@ The research phase closed with this audit. Two wording changes and one deliverab
    explicit three-part scope — what is established, what is not, and why — and
    `FINAL_RESEARCH_REPORT.md` C2 gained the same paragraph beside the result rather than after it.
 
-**The paper package** is `paper_package/`, 118 files, checksummed and verified:
+**The paper package** assembled at the close of that phase held 118 files, checksummed and
+verified, and its documents are published here under `docs/`:
 `CONTRIBUTIONS.md` (original contributions, replications of prior work, negative results and
 limitations, four strictly separated lists), `DERIVATIONS.md` (every step, with each assumption
 stated where it is used), `PROTOCOLS.md`, `REPRODUCIBILITY.md`, `references.bib` (45 entries, 43

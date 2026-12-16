@@ -390,7 +390,7 @@ numbers, with its declared family and its Holm correction; everything else label
 the text and not only in a table caption. The 80-comparison grid is a description of the grid. No
 interval that spans zero may be called equivalence.
 
-**Venue.** The closed phase's assessment (the closed phase's venue assessment) rated the diagnostic work
+**Venue.** The closed phase's assessment (`docs/reports/REVIEW_ASSESSMENT.md`) rated the diagnostic work
 strong for IEEE Digital Generation and defensible for *J. Cheminform.*, *JCIM* or a NeurIPS
 Datasets and Benchmarks track. X3 moves the centre of gravity towards *J. Cheminform.* or *JCIM*,
 because the audience that needs the screening result is the one that runs the screens. The

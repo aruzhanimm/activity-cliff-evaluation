@@ -3,19 +3,20 @@
 Written 2026-12-15, **before any model was fitted on these data and before any error was
 computed**. It settles provenance, licensing, overlap with the original benchmark, unit and
 transform consistency, and which targets are eligible. The inclusion criteria were written into
-`scripts/audit_independent_data.py` and executed once; they are properties of the data, never of
-an effect.
+`src/activity_cliff/extension/audit_independent_data.py` and executed once; they are properties
+of the data, never of an effect.
 
-Reproduce with:
+Reproduce with the commands below, where `$MTAC_RAW` is the MTAC deposit as fetched at its
+pinned commit and `$MTAC_PANEL` the panel staged from it; neither is redistributed here (§1.5).
 
 ```bash
-.venv/bin/python -I activity_cliff/extension/audit_independent_data.py \
-    --mtac the fetched MTAC deposit --bench data --out tables
-.venv/bin/python -I activity_cliff/extension/audit_replicate_feasibility.py \
-    --cache analysis/chembl_cache --bench data --out tables
-.venv/bin/python -I activity_cliff/extension/stage_mtac_panel.py \
-    --mtac the fetched MTAC deposit --out the staged MTAC panel \
-    --tables tables
+python -m activity_cliff.extension.audit_independent_data \
+    --mtac "$MTAC_RAW/Data" --bench data --out results/extension
+python -m activity_cliff.extension.audit_replicate_feasibility \
+    --cache analysis/chembl_cache --bench data --out results/extension
+python -m activity_cliff.extension.stage_mtac_panel \
+    --mtac "$MTAC_RAW/Data" --out "$MTAC_PANEL" \
+    --tables results/extension
 ```
 
 ---
@@ -42,8 +43,8 @@ Reproduce with:
 
 Consequences, and they are not negotiable:
 
-1. The files are used here **for analysis only**. They are stored under
-   `the fetched MTAC deposit/` and `the staged MTAC panel/`, which must be
+1. The files are used here **for analysis only**. They are kept outside the repository, in the
+   fetched deposit (`$MTAC_RAW`) and the panel staged from it (`$MTAC_PANEL`), and are
    **excluded from any public release** of this project.
 2. The public repository may carry the **fetch script and the pinned commit hash**, never the
    files. This matches how the project already handles the MoleculeACE CSVs.

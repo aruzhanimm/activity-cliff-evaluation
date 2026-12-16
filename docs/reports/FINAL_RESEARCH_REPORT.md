@@ -294,7 +294,7 @@ objections are limitation 3, the underpowered ENPP2 arm, and limitation 10.
 | `results_external_enpp2`, `results_external_admet`, `external/` | independent arms |
 | `tests/` | 16 regression tests, passing on both platforms |
 
-Analysis code for the test-partition tables: `src/activity_cliff/experiments/run_frozen.py`, `sweep.py`, `src/activity_cliff/analysis/ndse_analysis.py`,
+Analysis code for the test-partition tables: `src/activity_cliff/experiments/run_frozen.py`, `scripts/sweep_missing_cells.py`, `src/activity_cliff/analysis/ndse_analysis.py`,
 `src/activity_cliff/analysis/frozen_summary.py`, `src/activity_cliff/analysis/frontier_analysis.py`, `src/activity_cliff/figures/frozen_figures.py`.
 
 ---

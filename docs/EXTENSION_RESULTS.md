@@ -42,7 +42,9 @@ while adding it costs nothing and sometimes gains a little.**
 
 ## Stage 1 — independent potency validation
 
-`the per-molecule cells for mtac/difficulty`, 192 of 198 cells. The six absent cells are
+The difficulty family on the independent panel produced per-molecule cells for 192 of its 198
+target × protocol × seed combinations; those cells are regenerated rather than committed. The
+six absent cells are
 `CHEMBL331_Ki` (74 compounds) and `CHEMBL1827_Ki` (94) under splits that `common.split_indices`
 refuses as too small; both targets are **excluded by the quality criteria anyway**, and the
 refusal is reported rather than worked around.
@@ -169,8 +171,8 @@ the residual is +0.0086 — genuinely small — but the mean *absolute* per-targ
 much.
 
 **The correlation, in a comparable form.** The closed phase's **0.761** is a Pearson *r* on
-per-target means (`manuscript_ieee/make_figures.py`, `theory_figure`). The earlier draft compared
-it to a Spearman ρ, which is not like for like. Both forms, on both datasets:
+per-target means (the closed phase's manuscript figure script, `theory_figure`). The earlier
+draft compared it to a Spearman ρ, which is not like for like. Both forms, on both datasets:
 
 | | MoleculeACE (30) | MTAC primary stratum (19) |
 |---|---|---|

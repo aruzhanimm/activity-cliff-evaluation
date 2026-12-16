@@ -167,5 +167,5 @@ in flight when staging directories belonging to live workers were deleted
 (`docs/reports/RESEARCH_HISTORY.md` H14). They are being recomputed by a sweep invocation of the same
 entry point with the same frozen configuration, so the recomputed cells are not
 distinguishable from the rest; no cell was reported before being recomputed, and no
-configuration changed. `sweep.py` records the before and after counts per family in
-`sweep.log`.
+configuration changed. `scripts/sweep_missing_cells.py` records the before and after counts per
+family in its own log.

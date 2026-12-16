@@ -33,7 +33,7 @@ redistributed.**
 | 1.5 | robustness subset (7 disjoint targets), official | prospective +0.1892 [+0.0059, +0.3815], p = 0.042; strictly matched +0.2128 [−0.0124, +0.4430], p = 0.067 — **the two conditions disagree on resolution** | secondary | none / direct | same |
 | 1.6 | robustness subset, scaffold | +0.3928 [+0.1414, +0.6594] and +0.4064 [+0.2359, +0.6002] | secondary | none / direct | same |
 | 1.7 | secondary stratum (6 shared targets, **a reproduction**) | +0.3897 and +0.2952 prospective | secondary | none | same |
-| 1.8 | MoleculeACE comparison for 1.1–1.2 | +0.2617 [+0.1305, +0.3695] official, +0.1603 [+0.1003, +0.2125] scaffold | — | none | `../paper_package/tables/` |
+| 1.8 | MoleculeACE comparison for 1.1–1.2 | +0.2617 [+0.1305, +0.3695] official, +0.1603 [+0.1003, +0.2125] scaffold | — | none | `results/frozen_test/ndse_sizing_sensitivity.csv` |
 | 1.9 | **E2** ratio band across 11 predictors, official | 1.2539–1.3861, i.e. **10.5 %** of its value, against **30.5 %** spanned by cliff RMSE | secondary | none | `mtac_ratio_band.csv` |
 | 1.10 | E2, scaffold | 5.2 % against 25.1 % | secondary | none | same |
 | 1.11 | E2 paired, SVR − 16-NN mean | −0.0723 [−0.2127, −0.0144], p = 0.0114, p_Holm = 0.0342 (official); −0.0063 [−0.0964, +0.0321], **unresolved** (scaffold) | secondary | none | `mtac_ratio_paired.csv` |
@@ -216,16 +216,15 @@ hoc** or **reviewer** must be captioned as such.
 
 ## 7. How to re-derive everything here
 
-```
-.venv/bin/python -m pytest tests/ tests/ -q          # 63 tests
-.venv/bin/python -I activity_cliff/extension/stage1_readout.py  ...   # Stage 1 tables
-.venv/bin/python -I activity_cliff/extension/screening_readout.py ... # Stage 4 tables
-.venv/bin/python -I activity_cliff/extension/uncertainty_calibration.py ...
-.venv/bin/python -I activity_cliff/extension/stage3_readout.py  ...   # Stage 3 tables
-.venv/bin/python -I activity_cliff/extension/extension_figures.py ... # all eight figures
-.venv/bin/python -I activity_cliff/extension/build_manifest.py  ...   # the manifest
+```bash
+python -m pytest tests/ -q                                  # 80 tests
+python -m activity_cliff.extension.stage1_readout --help    # Stage 1 tables
+python -m activity_cliff.extension.screening_readout --help # Stage 4 tables
+python -m activity_cliff.extension.uncertainty_calibration --help
+python -m activity_cliff.extension.stage3_readout --help    # Stage 3 tables
+python -m activity_cliff.extension.extension_figures --help # all eight figures
 ```
 
-The exact invocations, with every argument, are in each script's module docstring and in
-`EXPERIMENT_MANIFEST.csv`. No step in this list refits a model or touches a GPU: every read-out
+The exact invocations, with every argument, are in each module's docstring and in
+`results/extension/EXPERIMENT_MANIFEST.csv`. No step in this list refits a model or touches a GPU: every read-out
 consumes frozen cells that are already on disk.

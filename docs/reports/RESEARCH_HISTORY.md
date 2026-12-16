@@ -267,7 +267,7 @@ renaming it into place and the destroyed work was all inside temporary staging
 directories. The failed cells simply do not exist.
 
 **Recovery:** a sweep invocation of `src/activity_cliff/experiments/run_frozen.py` per family redoes any absent cell,
-which is exactly what the skip-if-present design provides. `sweep.py` on the server
+which is exactly what the skip-if-present design provides. `scripts/sweep_missing_cells.py`
 waits for the current shards to exit and then performs that sweep.
 
 **Compounding error:** the monitoring command I had been using counted failures as

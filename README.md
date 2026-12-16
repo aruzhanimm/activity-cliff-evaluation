@@ -9,7 +9,7 @@ classical and graph predictors, and a budget-constrained screening simulation.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-80%20passing-brightgreen)](tests)
+[![Tests](https://img.shields.io/badge/tests-78%20passing%2C%202%20skipped-brightgreen)](tests)
 [![Benchmarks](https://img.shields.io/badge/benchmarks-MoleculeACE%20%7C%20MTAC-lightgrey)](#datasets)
 
 | Activity records | Biological targets | Experimental cells | Predictors compared |
@@ -127,10 +127,11 @@ the ratio, predicts 1.2733 against 1.2411 observed. On 19 targets new to this pr
 quantity read as evidence of discontinuity. The account does **not** predict which targets have
 high ratios: the per-target correlation falls from +0.761 to +0.114 on the new targets.
 
-**Label-free difficulty signals stratify error better, and this replicates externally.** At the
-cliff subset's own size, neighbourhood dispersion separates error better than the cliff subset by
-**+0.169 [+0.037, +0.289]** under the official protocol and **+0.232 [+0.130, +0.472]** under
-scaffold, on 19 targets curated by other people from a later ChEMBL release. The strictly matched
+**Label-free difficulty signals stratify error better, and this replicates externally.** At a
+subset size fixed from non-test labels alone, neighbourhood dispersion separates error better
+than the cliff subset by **+0.169 [+0.037, +0.289]** under the official protocol and
+**+0.232 [+0.130, +0.472]** under scaffold, on 19 targets curated by other people from a later
+ChEMBL release. The strictly matched
 condition agrees (+0.174, +0.226). The dispersion statistic itself was introduced by
 [Harish (2026)](https://doi.org/10.21203/rs.3.rs-10071162/v1); the comparison against the
 label-conditioned subset builds on it.
