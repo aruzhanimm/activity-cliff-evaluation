@@ -25,8 +25,8 @@ abstract: >-
   two probability-of-activity comparators under a fixed assay budget, reporting hit rate
   alongside the share of selected compounds whose scaffold is new to the model.
 type: software
-version: 2.0.0
-date-released: "2026-12-16"
+version: 2.0.1
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/aruzhanimm/activity-cliff-evaluation"
 keywords:
